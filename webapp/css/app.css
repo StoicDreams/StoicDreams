@@ -111,16 +111,21 @@ app-hero>p {
 /* Polish from the mockup (claude/stoicdreams/mockups/home.html): page width and spacing, a glassy header, the menu,
  * pill buttons, panels, the team photo and quote, and the footer and newsletter. */
 
-/* Page content keeps to a readable width, centered, with a gutter. Slotted shell parts are left alone. */
-webui-app>:not([slot]) {
-	margin-left: max(16px, calc((100% - 1180px) / 2));
-	margin-right: max(16px, calc((100% - 1180px) / 2));
+/* Page content is centered with a gutter, up to --page-width. Slotted shell parts are left alone. */
+webui-app {
+	--page-width: 1440px;
+	--page-gutter: max(16px, calc(2.5% - 20px));
 }
 
-/* Product pages pin their intro beside the rest of the page, so on wide screens they use more width than the column. */
-webui-app>webui-pinned-side {
-	margin-left: max(16px, calc((100% - 1600px) / 2));
-	margin-right: max(16px, calc((100% - 1600px) / 2));
+webui-app>:not([slot]) {
+	margin-left: max(var(--page-gutter), calc((100% - var(--page-width)) / 2));
+	margin-right: max(var(--page-gutter), calc((100% - var(--page-width)) / 2));
+}
+
+/* Product pages pin their intro beside the rest of the page, so they use the whole width but the gutter.
+ * The :not([slot]) keeps this as specific as the rule above, which otherwise held these pages to its width. */
+webui-app>webui-pinned-side:not([slot]) {
+	--page-width: 100%;
 }
 
 :is(webui-app, webui-pinned-side)>h2:not(:first-child) {
@@ -299,7 +304,7 @@ webui-quote {
 /* Footer: a darker band, with the newsletter as rounded fields. */
 webui-app>footer[slot="content-footer"] {
 	margin-top: 3rem;
-	padding: 28px max(16px, calc((100% - 1180px) / 2)) 16px;
+	padding: 28px max(var(--page-gutter), calc((100% - var(--page-width)) / 2)) 16px;
 	border-top: 1px solid var(--color-line);
 	background-color: rgb(9 13 31 / 70%);
 }
