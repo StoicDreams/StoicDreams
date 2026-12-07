@@ -51,7 +51,7 @@ See what changed, compare files side by side, write a commit message, and leave 
 </webui-side-by-side>
 
 <webui-side-by-side>
-<webui-loop-video src="https://www.taskproxy.com/video/loops/script-manager.mp4" poster="https://www.taskproxy.com/video/loops/script-manager.webp" alt="The Script Manager with the test script loaded, Suite set to e2e and Filter set to checkout"></webui-loop-video>
+<webui-loop-video src="https://www.taskproxy.com/video/loops/files-script.mp4" poster="https://www.taskproxy.com/video/loops/files-script.webp" alt="Files with the test script open, Suite set to e2e and Filter set to checkout, and the command it will run"></webui-loop-video>
 <webui-page-segment elevation="10">
 
 ### Scripts you don't have to remember
@@ -94,12 +94,12 @@ Build onboarding guides, runbooks, and health checks as pages in the repository,
 
 ### Project docs
 
-Edit your README and other markdown docs with the rendered page beside the source.
+Edit your README and other markdown docs, and preview the rendered page.
 
 <webui-link href="https://www.taskproxy.com/tutorials/docs" icon="book">Project Docs tutorial</webui-link>
 
 </webui-page-segment>
-<webui-loop-video src="https://www.taskproxy.com/video/loops/docs-manager.mp4" poster="https://www.taskproxy.com/video/loops/docs-manager.webp" alt="The Docs Manager with README.md open, the rendered page on the left and its markdown on the right"></webui-loop-video>
+<webui-loop-video src="https://www.taskproxy.com/video/loops/files-markdown.mp4" poster="https://www.taskproxy.com/video/loops/files-markdown.webp" alt="Files with README.md open, a Support section typed at its end, then shown drawn in Preview"></webui-loop-video>
 </webui-side-by-side>
 
 <webui-side-by-side>
