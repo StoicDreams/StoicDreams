@@ -21,10 +21,17 @@
         "body": "A desktop app for the scripts, docs, and git work that live alongside your code. Windows, Mac, and Linux."
     },
     {
+        "name": "Proxy Terminal",
+        "avatar": "/Logo.svg",
+        "image": "https://www.taskproxy.com/video/loops/terminal-output.webp",
+        "link": "/products/proxy-terminal",
+        "body": "A fast, native desktop terminal built in Rust, from the terminals in Task Proxy. Windows, Mac, and Linux."
+    },
+    {
         "name": "Ap Tul",
         "avatar": "https://www.aptul.com/Logo.svg",
         "image": "https://www.aptul.com/img/screenshots/pages/openapi.png",
         "link": "/products/ap-tul",
-        "body": "More than 30 free browser tools for images, PDFs, text, and development. Your files never leave your device."
+        "body": "More than 30 free browser tools for images, video, PDFs, text, and development. Your files never leave your device."
     }
 ]

@@ -29,6 +29,27 @@
                 "url": "/products/task-proxy"
             },
             {
+                "name": "Proxy Terminal",
+                "icon": "window_terminal",
+                "children": [
+                    {
+                        "name": "About Proxy Terminal",
+                        "icon": "window_terminal",
+                        "url": "/products/proxy-terminal"
+                    },
+                    {
+                        "name": "Getting Started",
+                        "icon": "rocket",
+                        "url": "/products/proxy-terminal/getting-started"
+                    },
+                    {
+                        "name": "PowerShell Scripts",
+                        "icon": "arrows_left_right",
+                        "url": "/products/proxy-terminal/powershell"
+                    }
+                ]
+            },
+            {
                 "name": "Ap Tul",
                 "icon": "toolbox",
                 "url": "/products/ap-tul"

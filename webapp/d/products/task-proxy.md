@@ -1,5 +1,5 @@
 <webui-data data-page-title="Task Proxy" data-page-subtitle="Scripts, docs, and git, kept with your code" data-page-description="Task Proxy is a desktop app for Windows, Mac, and Linux that keeps docs, scripts, and git controls in your project's repository."></webui-data>
-<webui-data data-page-next-page='{"name":"Ap Tul","href":"/products/ap-tul"}'></webui-data>
+<webui-data data-page-next-page='{"name":"Proxy Terminal","href":"/products/proxy-terminal"}'></webui-data>
 
 <webui-pinned-side side-first>
 
@@ -68,12 +68,12 @@ Write PowerShell scripts with parameters, and Task Proxy gives each one a form. 
 
 ### Find what is still running
 
-The Task Manager finds the dev servers and other processes you left running, filters them by project, and stops them.
+Processes finds the dev servers and other programs you left running, filters them by project, and stops them.
 
-<webui-link href="https://www.taskproxy.com/tutorials/task-manager" icon="gauge">Task Manager tutorial</webui-link>
+<webui-link href="https://www.taskproxy.com/tutorials/processes" icon="gauge">Processes tutorial</webui-link>
 
 </webui-page-segment>
-<webui-loop-video src="https://www.taskproxy.com/video/loops/task-manager-filter.mp4" poster="https://www.taskproxy.com/video/loops/task-manager-filter.webp" alt="The Listening preset copied, a Project contains Acme rule added, and saved as Storefront servers, which finds the storefront's dev server"></webui-loop-video>
+<webui-loop-video src="https://www.taskproxy.com/video/loops/processes-filter.mp4" poster="https://www.taskproxy.com/video/loops/processes-filter.webp" alt="The Listening preset copied, a Project contains Acme rule added, and saved as Storefront servers, which finds the storefront's dev server"></webui-loop-video>
 </webui-side-by-side>
 
 <webui-side-by-side>
@@ -108,12 +108,78 @@ Edit your README and other markdown docs, and preview the rendered page.
 
 ### Plugins
 
-Add plugins to bring other tools into Task Proxy. The Jira plugin lists your issues, lets you change them in place, and links them to your branches.
+Bring tickets, pull requests, and pipelines into Task Proxy from GitHub, GitLab, Azure DevOps, Jira, and TeamDynamix, with commits linked to tickets and time tracked.
 
 <webui-link href="https://www.taskproxy.com/plugins" icon="puzzle-piece">Browse plugins</webui-link>
 
 </webui-page-segment>
 </webui-side-by-side>
+
+<webui-side-by-side>
+<webui-page-segment elevation="10">
+
+### Plan with Tasks
+
+Keep the project's problems, solutions, and tasks in the repository, in one list you filter with a click and order by dragging.
+
+<webui-link href="https://www.taskproxy.com/tutorials/tasks" icon="kanban">Plan with Tasks tutorial</webui-link>
+
+</webui-page-segment>
+<webui-loop-video src="https://www.taskproxy.com/video/loops/tasks.mp4" poster="https://www.taskproxy.com/video/loops/tasks.webp" alt="The Tasks page showing only problems, one opened beside the list, set In Progress, its Who field written and saved, then a task dragged to the top of the list"></webui-loop-video>
+</webui-side-by-side>
+
+<webui-side-by-side>
+<webui-loop-video src="https://www.taskproxy.com/video/loops/servers.mp4" poster="https://www.taskproxy.com/video/loops/servers.webp" alt="A server added in Task Proxy with a Restart web command, saved, then run over SSH with its output in Terminals"></webui-loop-video>
+<webui-page-segment elevation="10">
+
+### Servers, logs, and databases
+
+Run the commands you use on each server over SSH in a click, follow and search your logs, and run saved queries against each environment's database from a page.
+
+<webui-flex gap="var(--padding)" wrap>
+<webui-link href="https://www.taskproxy.com/tutorials/servers" icon="server">Servers tutorial</webui-link>
+<webui-link href="https://www.taskproxy.com/tutorials/logs" icon="file_magnifying-glass">Logs tutorial</webui-link>
+<webui-link href="https://www.taskproxy.com/tutorials/databases" icon="database">Databases tutorial</webui-link>
+</webui-flex>
+
+</webui-page-segment>
+</webui-side-by-side>
+
+<webui-side-by-side>
+<webui-page-segment elevation="10">
+
+### Write with AI, and hand off recurring work
+
+Draft commit messages, code reviews, pages, and scripts with Claude, a local model, or your own API key, and check every draft before it is used. Agents take on recurring tasks with only the tools you give them, and ask before they change anything.
+
+<webui-flex gap="var(--padding)" wrap>
+<webui-link href="https://www.taskproxy.com/tutorials/ai" icon="sparkles">Write with AI tutorial</webui-link>
+<webui-link href="https://www.taskproxy.com/tutorials/agents" icon="robot">Agents tutorial</webui-link>
+</webui-flex>
+
+</webui-page-segment>
+<webui-loop-video src="https://www.taskproxy.com/video/loops/ai-commit-message.mp4" poster="https://www.taskproxy.com/video/loops/ai-commit-message.webp" alt="The Git Controller writing a commit message with Write with AI from the included changes"></webui-loop-video>
+</webui-side-by-side>
+
+<webui-side-by-side>
+<webui-loop-video src="https://www.taskproxy.com/video/loops/setup.mp4" poster="https://www.taskproxy.com/video/loops/setup.webp" alt="Task Proxy's Setup page with Node.js on the wrong version and Docker missing, both installed with Install All, then all three requirements ready after Check Again"></webui-loop-video>
+<webui-page-segment elevation="10">
+
+### New computers and incidents
+
+List what a project needs and install what's missing from the Setup page in one click. Turn a page into a runbook to walk through an incident step by step, with a record of every run.
+
+<webui-flex gap="var(--padding)" wrap>
+<webui-link href="https://www.taskproxy.com/tutorials/setup" icon="laptop">Setup tutorial</webui-link>
+<webui-link href="https://www.taskproxy.com/tutorials/runbooks" icon="list-check">Runbooks tutorial</webui-link>
+</webui-flex>
+
+</webui-page-segment>
+</webui-side-by-side>
+
+<webui-flex justify="center">
+<webui-button theme="secondary" start-icon="graduation-cap" href="https://www.taskproxy.com/tutorials">See all the tutorials</webui-button>
+</webui-flex>
 
 ## Who it's for
 

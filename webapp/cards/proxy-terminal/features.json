@@ -1,0 +1,37 @@
+[
+    {
+        "name": "A real terminal",
+        "avatar": "terminal",
+        "body": "Every terminal runs in a pseudo-terminal, so tools see a real terminal and keep their colors, progress redraws, and prompts."
+    },
+    {
+        "name": "Runs .proxsh files",
+        "avatar": "file_terminal",
+        "body": "The proxsh command runs .proxsh files, so the work you repeat is saved in a file you can run again or share."
+    },
+    {
+        "name": "Drawn natively",
+        "avatar": "bolt",
+        "body": "The screen is drawn in Rust with the same terminal engine as Alacritty, not in a web page, so output stays fast however much there is."
+    },
+    {
+        "name": "Your environment, up to date",
+        "avatar": "refresh",
+        "body": "New terminals get your environment as a new login would, so a tool you just installed works without signing out first."
+    },
+    {
+        "name": "Windows, Mac, and Linux",
+        "avatar": "laptop",
+        "body": "One app that works the same on every computer your team uses."
+    },
+    {
+        "name": "Works with Task Proxy",
+        "avatar": "link",
+        "body": "Built from the terminals in Task Proxy, and made to run on its own when Task Proxy isn't what you need."
+    },
+    {
+        "name": "Built in the open",
+        "avatar": "github",
+        "body": "Its code is on GitHub, where you can follow the work as it happens."
+    }
+]

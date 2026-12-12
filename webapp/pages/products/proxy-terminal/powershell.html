@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-TXEVMBNVM5"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-TXEVMBNVM5');
+		}
+	</script>
+	<title>Proxy Terminal: PowerShell Scripts: What changes when proxsh runs a .ps1</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+
+	<link href="Logo.svg?v=f97ffdf0c6" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=07b020f095">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/nunito.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=75ee400982" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#141c3d" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="How Proxy Terminal runs PowerShell scripts by translating them, what it won't run, and where it behaves differently, so you can decide when to use it.">
+
+	<meta property="og:image" content="https://www.stoicdreams.com/img/stoic-dreams-share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Stoic Dreams: Software development tools, services, and best practices">
+	<meta property="og:title" content="Proxy Terminal: PowerShell Scripts: What changes when proxsh runs a .ps1">
+	<meta property="og:url" content="https://www.stoicdreams.com/products/proxy-terminal/powershell">
+	<meta property="og:description" content="How Proxy Terminal runs PowerShell scripts by translating them, what it won't run, and where it behaves differently, so you can decide when to use it.">
+
+	<meta name="twitter:title" content="Proxy Terminal: PowerShell Scripts: What changes when proxsh runs a .ps1">
+	<meta name="twitter:url" content="https://www.stoicdreams.com/products/proxy-terminal/powershell">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="How Proxy Terminal runs PowerShell scripts by translating them, what it won't run, and where it behaves differently, so you can decide when to use it.">
+	<meta name="twitter:image" content="https://www.stoicdreams.com/img/stoic-dreams-share.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="canonical" href="https://www.stoicdreams.com/products/proxy-terminal/powershell" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/account.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/account-sidebar.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alert.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/input-text.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/quote.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="1ea3297167">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>Not a copy of PowerShell</h2>
+
+<p>Proxy Terminal can run PowerShell scripts (<code>.ps1</code> files) without PowerShell installed. It does this by <strong>translating</strong> each script into its own language and running the translation, not by running PowerShell. Translated scripts are meant to behave as PowerShell's do, and most common scripts give the same output, but it is <strong>not a one-to-one match</strong>: some PowerShell isn't translated at all, and some of what is translated behaves differently.</p>
+<p>Read this page before you rely on <code>proxsh</code> for a script, and check the script with <code>proxsh translate</code> first (below). When a script must behave exactly as it does in PowerShell, run it with PowerShell (<code>pwsh</code>).</p>
+
+<h2>How a script runs</h2>
+
+<pre><code class="language-bash">proxsh script.ps1 arg1 -Name value
+proxsh -NoProfile -File script.ps1 arg1
+</code></pre>
+<ul>
+<li><strong>The whole script is translated before anything runs.</strong> If any part can't be translated, <code>proxsh</code> runs none of it. It names each line it can't translate and exits with code 2, where PowerShell would run the script until it reached that line.</li>
+<li><strong><code>proxsh</code> doesn't hand a script to PowerShell.</strong> A script it can't translate is refused, even when <code>pwsh</code> is installed. (<a href="https://www.taskproxy.com">Task Proxy</a> is different: it runs such a script with <code>pwsh</code> when PowerShell is installed.)</li>
+<li><strong>The exit code is PowerShell's:</strong> 0 unless the script calls <code>exit</code>, as with <code>pwsh -File</code>.</li>
+</ul>
+<p>To see what a script becomes, or why it can't run, translate it without running it:</p>
+<pre><code class="language-bash">proxsh translate script.ps1
+</code></pre>
+
+<h2>What it won't run</h2>
+
+<p>A script using any of these is refused, with the line and what isn't translated:</p>
+<ul>
+<li><strong>PowerShell modules' own commands</strong> that Proxy Terminal hasn't got, such as Azure's (<code>Az</code>, <code>TrustedSigning</code>), <code>Get-Counter</code>, and remoting (<code>Invoke-Command -ComputerName</code>). Your own script modules (<code>.psm1</code>) load as PowerShell loads them, when they can be translated.</li>
+<li><strong>Classes</strong> (<code>class</code>) and anything that compiles or reaches .NET in general (<code>Add-Type</code>, runspaces, PowerShell's own parser).</li>
+<li><strong>.NET types, methods, cmdlet parameters and Pester commands</strong> it hasn't got. It covers the common ones (strings, paths and files, collections, regular expressions, dates, processes, web requests, JSON, CSV and more), but not .NET as a whole.</li>
+<li><strong>Arguments a cmdlet has no parameter for</strong>, which PowerShell also rejects.</li>
+</ul>
+
+<h2>Behavior that differs</h2>
+
+<p>These run, but not exactly as in PowerShell:</p>
+<ul>
+<li><strong>An uncaught exception ends the whole script.</strong> A failed conversion (<code>[int]"abc"</code>) or an exception from a .NET method (<code>[IO.File]::ReadAllText</code> of a file that isn't there, <code>"abc".Substring(10)</code>) stops a translated script with exit code 1, where PowerShell writes the error and carries on with the next line. Inside <code>try</code>, <code>catch</code> takes it as PowerShell's does. A cmdlet's own errors that PowerShell doesn't treat as exceptions (a file not found by <code>Get-Item</code>, <code>Write-Error</code>) carry on, as in PowerShell.</li>
+<li><strong>Error messages look different.</strong> They're written as one line with the file and line number, not in PowerShell's layout.</li>
+<li><strong>Unix-style command names run Proxy Terminal's own commands.</strong> <code>ls</code>, <code>cat</code>, <code>rm</code>, <code>cp</code>, <code>mv</code>, <code>mkdir</code>, <code>sort</code>, <code>sleep</code> and <code>touch</code> run Proxy Terminal's built-in commands of the same name on every computer. In PowerShell on Linux and macOS they run the system's programs, so flags only the system's programs know aren't understood.</li>
+<li><strong>A hashtable keeps its keys in the order written.</strong> <code>@{ b = 1; a = 2 }</code> lists <code>b</code> then <code>a</code>; PowerShell's order isn't predictable.</li>
+<li><strong>Output is laid out as PowerShell lays it out, but not always identically.</strong> Tables, lists, numbers, dates and colors follow PowerShell's formats. When a table is too wide, only its last column is shortened (with <code>…</code>), where PowerShell may narrow or drop columns. Output that isn't going to a terminal is 80 characters wide, as PowerShell's is.</li>
+<li><strong>Text is sorted and compared in one culture.</strong> Sorting and <code>-lt</code>/<code>-gt</code> follow .NET's invariant culture order for English letters, digits, punctuation and common accented Latin letters; other alphabets are ordered by character code.</li>
+<li><strong>Some type names are shorter.</strong> A generic collection's <code>.GetType().FullName</code>, and the type names written by <code>Export-Clixml</code>, aren't .NET's full assembly-qualified names. Casting to <code>[string[]]</code> doesn't turn each item into text.</li>
+<li><strong>Relative paths given to .NET methods follow <code>Set-Location</code>.</strong> <code>[IO.File]::ReadAllText('a.txt')</code> reads <code>a.txt</code> from the folder the script has moved to with <code>Set-Location</code> (or <code>cd</code>), as cmdlets do. PowerShell resolves them from the folder the process started in, so the two differ after a <code>Set-Location</code>.</li>
+<li><strong>Regular expressions use Proxy Terminal's own engine.</strong> It reads .NET's syntax, but a pattern that backtracks too long stops with an error rather than running on.</li>
+<li><strong>Pester tests run with Proxy Terminal's own runner</strong>, which covers Pester's common commands, Should operators and settings. A test file it can't translate runs with PowerShell's Pester when <code>pwsh</code> is installed, and fails without it.</li>
+</ul>
+
+<h2>Choosing between proxsh and PowerShell</h2>
+
+<p><strong>Use <code>proxsh</code></strong> for build, test and tooling scripts that use the commands above, where PowerShell isn't installed or where startup time matters. Translated scripts start and run much faster than in PowerShell.</p>
+<p><strong>Use <code>pwsh</code></strong> when a script needs a PowerShell module, classes or wider .NET, when it relies on carrying on after an exception it doesn't catch, or when its output must match PowerShell's exactly.</p>
+<p>Whichever you choose, run the script both ways once and compare the output before relying on <code>proxsh</code> for it.</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Stoic Dreams Website Logo" text="Stoic" text2="Dreams" style="--color-title:#2430d4"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Proxy Terminal: PowerShell Scripts</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">What changes when proxsh runs a .ps1</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<app-account></app-account>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2010" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-quote theme="success" cite="Erik Gassler">
+				If you find Stoic Dreams tools useful, please consider supporting the project via [GitHub Sponsors](https://github.com/sponsors/StoicDreams). Every contribution helps me build more utilities for the community.
+			</webui-quote>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Stoic Dreams</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/sponsors" icon="heart|fill|shade:tri">Sponsors</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>
