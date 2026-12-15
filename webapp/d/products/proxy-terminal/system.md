@@ -172,9 +172,10 @@ registry get "HKCU:\Control Panel\Desktop" Wallpaper
 win-events --log System --max 5 | each { $it.Message }
 ```
 
-On Linux and macOS, set a file's permissions by their names:
+On Linux and macOS, set a file's permissions by number or by name:
 
 ```proxsh
+file-mode build.sh 755
 file-mode build.sh "UserRead, UserWrite, UserExecute"
 ```
 

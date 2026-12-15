@@ -97,7 +97,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="699a799daf">
+	<meta name="webui-prerender" content="c2d3ff0bbe">
 </head>
 
 <body>
@@ -228,6 +228,10 @@ true
 </code></pre>
 <p><code>ps</code> gives each process's <code>Id</code>, <code>ProcessName</code>, <code>Path</code>, <code>CommandLine</code>, and <code>Parent</code>. Stop one with <code>kill 1234</code>, or pipe in what <code>ps</code> found:</p>
 <pre><code class="language-proxsh">ps --name "node" | kill
+</code></pre>
+<p><code>kill</code> ends a process at once. On Linux and macOS, send a signal instead to let it close by itself, or to reach everything in its process group:</p>
+<pre><code class="language-proxsh">kill -TERM 1234
+kill -TERM -- -1234
 </code></pre>
 		</div>
 		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>

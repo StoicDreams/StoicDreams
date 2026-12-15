@@ -97,7 +97,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="95e5215f47">
+	<meta name="webui-prerender" content="38594713e2">
 </head>
 
 <body>
@@ -154,7 +154,15 @@ echo "$name.txt"
 <pre><code class="language-text:Output">Port 8080
 report.txt
 </code></pre>
-<p>Take care with environment variables: write <code>"$($env.API_URL)"</code> or <code>"$API_URL"</code>. Written as <code>"$env.API_URL"</code>, it fills in every environment variable you have, tokens included.</p>
+<p><code>$env.NAME</code> is one environment variable. Use curly brackets when more text follows it:</p>
+<pre><code class="language-proxsh">export STAGE=test
+echo "Running in $env.STAGE"
+echo "The ${env.STAGE}ing server"
+</code></pre>
+<pre><code class="language-text:Output">Running in test
+The testing server
+</code></pre>
+<p><code>"$env"</code> with no name after it is an error, so a script can't print every variable you have, tokens included.</p>
 
 <h2>Variables</h2>
 
@@ -167,6 +175,7 @@ $count * 2 + 1
 <pre><code class="language-text:Output">5
 11
 </code></pre>
+<p><code>env</code>, <code>os</code>, <code>pid</code>, <code>arch</code>, <code>scriptpath</code>, and <code>scriptdir</code> are the shell's own, so a variable or parameter can't have those names.</p>
 <p>A variable set in a function stays in it. Use <code>script</code> to change the script's own variable, or <code>global</code> for one every script sees:</p>
 <pre><code class="language-proxsh">let total = 1
 fn local() { let total = 2 }
@@ -409,6 +418,28 @@ HELLO, ADA
 Hello, Lin
 Hello, Ada
 and Lin, Sam
+</code></pre>
+<p>Give a parameter a short name with <code>|</code>. A switch is off unless you start it with <code>= true</code>, and <code>--name:false</code> turns it off again. A dash in a name becomes an underscore in its variable:</p>
+<pre><code class="language-proxsh">fn deploy(site, to-stage|t = "test", --force|f, --notify = true) {
+    "$site to $to_stage, force $force, notify $notify"
+}
+deploy docs
+deploy docs -t live -f --notify:false
+</code></pre>
+<pre><code class="language-text:Output">docs to test, force false, notify true
+docs to live, force true, notify false
+</code></pre>
+<p>Arguments fill the parameters in the order you list them. To choose which ones can be filled that way, list their names after a <code>;</code>. The others are then given only by name, and an argument no parameter takes is an error:</p>
+<pre><code class="language-proxsh">fn backup(name, folder = "backups", copies; copies, name) {
+    "$copies of $name in $folder"
+}
+backup 3 notes.txt
+backup 3 notes.txt --folder old
+backup 3 notes.txt old
+</code></pre>
+<pre><code class="language-text:Output">3 of notes.txt in backups
+3 of notes.txt in old
+Error: backup: no parameter takes 'old' (/home/ada/example.proxsh, line 6)
 </code></pre>
 <p>A function's output is everything its lines output. <code>return</code> ends it, with a value if you give one. Use round brackets to work with the result:</p>
 <pre><code class="language-proxsh">fn area(width, height) {

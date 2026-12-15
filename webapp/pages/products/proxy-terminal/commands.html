@@ -96,7 +96,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="ab79649397">
+	<meta name="webui-prerender" content="3d1c2ee988">
 </head>
 
 <body>
@@ -134,7 +134,7 @@
 <tr><td style="text-align: left"><code>unzip [--force] archive [folder]</code></td><td style="text-align: left">Extracts a zip archive.</td></tr>
 <tr><td style="text-align: left"><code>tempfile [--ext .txt]</code></td><td style="text-align: left">Makes an empty temporary file and gives its path.</td></tr>
 <tr><td style="text-align: left"><code>tempdir [--new prefix]</code></td><td style="text-align: left">The temporary folder, or a new folder in it.</td></tr>
-<tr><td style="text-align: left"><code>file-mode path mode</code></td><td style="text-align: left">Sets a file's permissions on Linux and macOS, by names such as <code>"UserRead, UserWrite"</code>.</td></tr>
+<tr><td style="text-align: left"><code>file-mode path mode</code></td><td style="text-align: left">Sets a file's permissions on Linux and macOS, by number, such as <code>755</code>, or by names such as <code>"UserRead, UserWrite"</code>.</td></tr>
 <tr><td style="text-align: left"><code>unblock paths</code></td><td style="text-align: left">Takes off the mark Windows puts on downloaded files.</td></tr>
 </tbody></table>
 
@@ -226,7 +226,7 @@
 <tr><td style="text-align: left"><code>entries [map]</code></td><td style="text-align: left">A map's entries, each with a <code>Key</code> and <code>Value</code>.</td></tr>
 <tr><td style="text-align: left"><code>map-of key value ...</code></td><td style="text-align: left">A map made from keys and values.</td></tr>
 <tr><td style="text-align: left"><code>members [value]</code></td><td style="text-align: left">The names of a value's fields.</td></tr>
-<tr><td style="text-align: left"><code>clone [value]</code></td><td style="text-align: left">A copy of a list or map.</td></tr>
+<tr><td style="text-align: left"><code>clone [--to-array] [--names names] [value]</code></td><td style="text-align: left">A copy of a list or map. <code>--names</code> writes a map's keys as given, matching them in any case.</td></tr>
 <tr><td style="text-align: left"><code>var-set name [keys...] += value</code></td><td style="text-align: left">Adds to, or with <code>=</code> sets, part of a variable.</td></tr>
 <tr><td style="text-align: left"><code>var-shift name</code></td><td style="text-align: left">Takes the first item out of a list.</td></tr>
 <tr><td style="text-align: left"><code>var-pop name</code></td><td style="text-align: left">Takes the last item out of a list.</td></tr>
@@ -290,7 +290,7 @@
 <tr><td style="text-align: left"><code>which [--info] [--program] names</code></td><td style="text-align: left">Where programs are.</td></tr>
 <tr><td style="text-align: left"><code>start [--wait] [--no-shell] [--capture] [--dir folder] [--out file] [--err file] [--in file] [--passthru] program [args]</code></td><td style="text-align: left">Starts a program, or opens an address or document.</td></tr>
 <tr><td style="text-align: left"><code>ps [--id n] [--name pattern]</code></td><td style="text-align: left">The running processes.</td></tr>
-<tr><td style="text-align: left"><code>kill ids</code></td><td style="text-align: left">Stops processes.</td></tr>
+<tr><td style="text-align: left"><code>kill [-signal] [-s signal] ids</code></td><td style="text-align: left">Stops processes at once, or sends them a signal on Linux and macOS, such as <code>-TERM</code> or <code>-9</code>. <code>-- -id</code> is a process group.</td></tr>
 <tr><td style="text-align: left"><code>wait-pid [--timeout secs] ids</code></td><td style="text-align: left">Waits for processes to end.</td></tr>
 <tr><td style="text-align: left"><code>proc-exit process</code></td><td style="text-align: left">A started program's exit code.</td></tr>
 <tr><td style="text-align: left"><code>proc-exited process</code></td><td style="text-align: left">Whether a process has ended.</td></tr>
@@ -339,6 +339,7 @@
 <tr><td style="text-align: left"><code>from-clixml [--path] [texts]</code></td><td style="text-align: left">Reads PowerShell's CLIXML.</td></tr>
 <tr><td style="text-align: left"><code>secure new</code></td><td style="text-align: left">Makes a SecureString. <code>read</code>, <code>plain</code>, and <code>save</code> work with them.</td></tr>
 <tr><td style="text-align: left"><code>credential [--user name] [--message m]</code></td><td style="text-align: left">Asks for a user name and password.</td></tr>
+<tr><td style="text-align: left"><code>param-check name given value [--set list] [--range limits] [--pattern regex] ...</code></td><td style="text-align: left">Fails when a parameter was given a value it doesn't take.</td></tr>
 <tr><td style="text-align: left"><code>psdrive [names]</code></td><td style="text-align: left">PowerShell's drives.</td></tr>
 <tr><td style="text-align: left"><code>verbs [--verb patterns]</code></td><td style="text-align: left">PowerShell's approved verbs.</td></tr>
 </tbody></table>

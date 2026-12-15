@@ -97,7 +97,7 @@
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
 	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
-	<meta name="webui-prerender" content="9bb0488006">
+	<meta name="webui-prerender" content="a6b6887a48">
 </head>
 
 <body>
@@ -204,8 +204,9 @@ if (cpu-count) &gt;= 4 { "Build with $(cpu-count) jobs" }
 <pre><code class="language-proxsh">registry get "HKCU:\Control Panel\Desktop" Wallpaper
 win-events --log System --max 5 | each { $it.Message }
 </code></pre>
-<p>On Linux and macOS, set a file's permissions by their names:</p>
-<pre><code class="language-proxsh">file-mode build.sh "UserRead, UserWrite, UserExecute"
+<p>On Linux and macOS, set a file's permissions by number or by name:</p>
+<pre><code class="language-proxsh">file-mode build.sh 755
+file-mode build.sh "UserRead, UserWrite, UserExecute"
 </code></pre>
 		</div>
 		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>

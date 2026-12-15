@@ -76,7 +76,20 @@ Port 8080
 report.txt
 ```
 
-Take care with environment variables: write `"$($env.API_URL)"` or `"$API_URL"`. Written as `"$env.API_URL"`, it fills in every environment variable you have, tokens included.
+`$env.NAME` is one environment variable. Use curly brackets when more text follows it:
+
+```proxsh
+export STAGE=test
+echo "Running in $env.STAGE"
+echo "The ${env.STAGE}ing server"
+```
+
+```text:Output
+Running in test
+The testing server
+```
+
+`"$env"` with no name after it is an error, so a script can't print every variable you have, tokens included.
 
 </webui-page-segment>
 
@@ -97,6 +110,8 @@ $count * 2 + 1
 5
 11
 ```
+
+`env`, `os`, `pid`, `arch`, `scriptpath`, and `scriptdir` are the shell's own, so a variable or parameter can't have those names.
 
 A variable set in a function stays in it. Use `script` to change the script's own variable, or `global` for one every script sees:
 
@@ -439,6 +454,38 @@ HELLO, ADA
 Hello, Lin
 Hello, Ada
 and Lin, Sam
+```
+
+Give a parameter a short name with `|`. A switch is off unless you start it with `= true`, and `--name:false` turns it off again. A dash in a name becomes an underscore in its variable:
+
+```proxsh
+fn deploy(site, to-stage|t = "test", --force|f, --notify = true) {
+    "$site to $to_stage, force $force, notify $notify"
+}
+deploy docs
+deploy docs -t live -f --notify:false
+```
+
+```text:Output
+docs to test, force false, notify true
+docs to live, force true, notify false
+```
+
+Arguments fill the parameters in the order you list them. To choose which ones can be filled that way, list their names after a `;`. The others are then given only by name, and an argument no parameter takes is an error:
+
+```proxsh
+fn backup(name, folder = "backups", copies; copies, name) {
+    "$copies of $name in $folder"
+}
+backup 3 notes.txt
+backup 3 notes.txt --folder old
+backup 3 notes.txt old
+```
+
+```text:Output
+3 of notes.txt in backups
+3 of notes.txt in old
+Error: backup: no parameter takes 'old' (/home/ada/example.proxsh, line 6)
 ```
 
 A function's output is everything its lines output. `return` ends it, with a value if you give one. Use round brackets to work with the result:

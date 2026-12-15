@@ -88,23 +88,45 @@ proxsh translate counters.ps1
 proxsh: counters.ps1 can't be translated: line 2: the cmdlet Get-Counter isn't translated
 ```
 
-Running it goes as far as it can. A line that can't be translated only stops the script if it's reached:
+</webui-page-segment>
+
+## What can't be translated runs in PowerShell
+
+<webui-page-segment elevation="10">
+
+Before a script starts, `proxsh` checks that it can translate all of it. When it can't, it says why, then has PowerShell run the whole script with the same arguments and exit code. With `counters.ps1` from above:
+
+```powershell:counters.ps1
+Write-Host 'Before'
+if ($args[0] -eq 'cpu') { Get-Counter }
+Write-Host 'After'
+```
 
 ```bash
 proxsh counters.ps1
-echo "---"
-proxsh counters.ps1 cpu
-echo "The exit code was $?"
 ```
 
 ```text:Output
+proxsh: /home/ada/app/counters.ps1 can't be fully converted from PowerShell:
+  line 2: the cmdlet Get-Counter isn't translated
+proxsh: running it with pwsh instead.
 Before
 After
----
+```
+
+The check includes scripts this one dot-sources, such as `. "$PSScriptRoot/tools.ps1"`. A script it calls is checked when it's called, and only that one moves to PowerShell.
+
+This needs PowerShell 7 (`pwsh`). Without it, the last message says so, and the script runs as far as it can. A line that can't be translated stops it only when it's reached, with exit code 1:
+
+```text
+proxsh: /home/ada/app/counters.ps1 can't be fully converted from PowerShell:
+  line 2: the cmdlet Get-Counter isn't translated
+proxsh: pwsh isn't available to run it instead, so it runs only as far as it can be converted.
 Before
 Error: proxsh can't run this: the cmdlet Get-Counter isn't translated (/home/ada/app/counters.ps1, line 2)
-The exit code was 1
 ```
+
+These messages go to the error output, so they stay out of a file or variable you save the script's output in.
 
 </webui-page-segment>
 
@@ -155,6 +177,8 @@ Keep the first line, `# proxsh: powershell`. It tells Proxy Terminal to run the 
 
 <webui-page-segment elevation="10">
 
+A script that uses any of these runs in PowerShell instead, when it's installed:
+
 - Commands from PowerShell modules it hasn't got, such as Azure's `Az`, `Get-Counter`, and remoting with `Invoke-Command -ComputerName`.
 - Classes with a constructor, `$this`, or properties of their own. A class with only static members works.
 - `Add-Type`, runspaces, and .NET types beyond the common ones.
@@ -182,7 +206,9 @@ Keep the first line, `# proxsh: powershell`. It tells Proxy Terminal to run the 
 
 **Use `proxsh`** for build, test, and tooling scripts, above all where PowerShell isn't installed or a script runs often enough for its start to matter.
 
-**Use PowerShell** when a script needs a module or .NET type that isn't covered, or its output must match PowerShell's exactly.
+**Use PowerShell** when a script's output must match PowerShell's exactly, or most of what it does isn't covered.
+
+**Keep your scripts working in PowerShell.** You don't need to change a `.ps1` for `proxsh`: what it can't translate, PowerShell runs.
 
 Before you rely on `proxsh` for a script, run it both ways once and compare the output.
 

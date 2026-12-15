@@ -41,7 +41,7 @@ With examples in [Files and Folders](/products/proxy-terminal/files).
 | `unzip [--force] archive [folder]` | Extracts a zip archive. |
 | `tempfile [--ext .txt]` | Makes an empty temporary file and gives its path. |
 | `tempdir [--new prefix]` | The temporary folder, or a new folder in it. |
-| `file-mode path mode` | Sets a file's permissions on Linux and macOS, by names such as `"UserRead, UserWrite"`. |
+| `file-mode path mode` | Sets a file's permissions on Linux and macOS, by number, such as `755`, or by names such as `"UserRead, UserWrite"`. |
 | `unblock paths` | Takes off the mark Windows puts on downloaded files. |
 
 </webui-page-segment>
@@ -151,7 +151,7 @@ With examples in [Lists](/products/proxy-terminal/lists).
 | `entries [map]` | A map's entries, each with a `Key` and `Value`. |
 | `map-of key value ...` | A map made from keys and values. |
 | `members [value]` | The names of a value's fields. |
-| `clone [value]` | A copy of a list or map. |
+| `clone [--to-array] [--names names] [value]` | A copy of a list or map. `--names` writes a map's keys as given, matching them in any case. |
 | `var-set name [keys...] += value` | Adds to, or with `=` sets, part of a variable. |
 | `var-shift name` | Takes the first item out of a list. |
 | `var-pop name` | Takes the last item out of a list. |
@@ -229,7 +229,7 @@ With examples in [Programs and Jobs](/products/proxy-terminal/programs).
 | `which [--info] [--program] names` | Where programs are. |
 | `start [--wait] [--no-shell] [--capture] [--dir folder] [--out file] [--err file] [--in file] [--passthru] program [args]` | Starts a program, or opens an address or document. |
 | `ps [--id n] [--name pattern]` | The running processes. |
-| `kill ids` | Stops processes. |
+| `kill [-signal] [-s signal] ids` | Stops processes at once, or sends them a signal on Linux and macOS, such as `-TERM` or `-9`. `-- -id` is a process group. |
 | `wait-pid [--timeout secs] ids` | Waits for processes to end. |
 | `proc-exit process` | A started program's exit code. |
 | `proc-exited process` | Whether a process has ended. |
@@ -292,6 +292,7 @@ A translated script uses these to act as PowerShell does. You can use them in yo
 | `from-clixml [--path] [texts]` | Reads PowerShell's CLIXML. |
 | `secure new` | Makes a SecureString. `read`, `plain`, and `save` work with them. |
 | `credential [--user name] [--message m]` | Asks for a user name and password. |
+| `param-check name given value [--set list] [--range limits] [--pattern regex] ...` | Fails when a parameter was given a value it doesn't take. |
 | `psdrive [names]` | PowerShell's drives. |
 | `verbs [--verb patterns]` | PowerShell's approved verbs. |
 

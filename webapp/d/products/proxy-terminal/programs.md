@@ -200,4 +200,11 @@ true
 ps --name "node" | kill
 ```
 
+`kill` ends a process at once. On Linux and macOS, send a signal instead to let it close by itself, or to reach everything in its process group:
+
+```proxsh
+kill -TERM 1234
+kill -TERM -- -1234
+```
+
 </webui-page-segment>

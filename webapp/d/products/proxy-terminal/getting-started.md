@@ -109,7 +109,7 @@ See [The Prompt](/products/proxy-terminal/prompt) for its keys and history.
 | `proxsh -Command 'Get-Date'` | Runs a line of PowerShell. |
 | `proxsh --help` | Shows these. |
 
-Set the `NO_COLOR` environment variable to leave the colors out of error messages, such as when you save them to a file.
+Colors are only used in a terminal, never in a file or another program's input. Set the `NO_COLOR` environment variable to leave them out of the terminal too.
 
 </webui-page-segment>
 
