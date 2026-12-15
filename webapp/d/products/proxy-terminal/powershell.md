@@ -1,77 +1,189 @@
-<webui-data data-page-title="Proxy Terminal: PowerShell Scripts" data-page-subtitle="What changes when proxsh runs a .ps1" data-page-description="How Proxy Terminal runs PowerShell scripts by translating them, what it won't run, and where it behaves differently, so you can decide when to use it."></webui-data>
-<webui-data data-page-next-page='{"name":"Ap Tul","href":"/products/ap-tul"}'></webui-data>
+<webui-data data-page-title="Proxy Terminal: PowerShell Scripts" data-page-subtitle="Run your .ps1 files without PowerShell" data-page-description="Run PowerShell scripts with Proxy Terminal on any computer: how to run and convert them, what is covered, and what behaves differently."></webui-data>
+<webui-data data-page-next-page='{"name":"Proxy Terminal: Pester Tests","href":"/products/proxy-terminal/pester"}'></webui-data>
 
-## Not a copy of PowerShell
-
-<webui-page-segment elevation="10">
-
-Proxy Terminal can run PowerShell scripts (`.ps1` files) without PowerShell installed. It does this by **translating** each script into its own language and running the translation, not by running PowerShell. Translated scripts are meant to behave as PowerShell's do, and most common scripts give the same output, but it is **not a one-to-one match**: some PowerShell isn't translated at all, and some of what is translated behaves differently.
-
-Read this page before you rely on `proxsh` for a script, and check the script with `proxsh translate` first (below). When a script must behave exactly as it does in PowerShell, run it with PowerShell (`pwsh`).
-
-</webui-page-segment>
-
-## How a script runs
+## Run a PowerShell script
 
 <webui-page-segment elevation="10">
 
-```bash
-proxsh script.ps1 arg1 -Name value
-proxsh -NoProfile -File script.ps1 arg1
+Proxy Terminal runs `.ps1` files without PowerShell installed, by translating them into its own language as they start. Save this as `sizes.ps1`:
+
+```powershell:sizes.ps1
+param([string]$Path = '.', [int]$Top = 3)
+
+$files = Get-ChildItem $Path -File -Recurse | Sort-Object Length -Descending
+foreach ($file in $files | Select-Object -First $Top) {
+    Write-Host "$($file.Name): $($file.Length) bytes"
+}
+Write-Host "Total: $(($files | Measure-Object Length -Sum).Sum) bytes"
 ```
 
-- **The whole script is translated before anything runs.** If any part can't be translated, `proxsh` runs none of it. It names each line it can't translate and exits with code 2, where PowerShell would run the script until it reached that line.
-- **`proxsh` doesn't hand a script to PowerShell.** A script it can't translate is refused, even when `pwsh` is installed. ([Task Proxy](https://www.taskproxy.com) is different: it runs such a script with `pwsh` when PowerShell is installed.)
-- **The exit code is PowerShell's:** 0 unless the script calls `exit`, as with `pwsh -File`.
-
-To see what a script becomes, or why it can't run, translate it without running it:
+Then run it with the arguments it already takes:
 
 ```bash
-proxsh translate script.ps1
+proxsh sizes.ps1 -Path . -Top 2
+```
+
+```text:Output
+sizes.ps1: 303 bytes
+config.json: 62 bytes
+Total: 552 bytes
+```
+
+Tools that call `pwsh` can call `proxsh` with the same arguments. One line of PowerShell works too:
+
+```bash
+proxsh -NoProfile -NonInteractive -File sizes.ps1 -Path src
+proxsh -NoProfile -Command '1..3 | ForEach-Object { $_ * 2 }'
+```
+
+```text:Output
+lib.rs: 28 bytes
+main.rs: 13 bytes
+Total: 41 bytes
+2
+4
+6
 ```
 
 </webui-page-segment>
 
-## What it won't run
+## How much faster it is
 
 <webui-page-segment elevation="10">
 
-A script using any of these is refused, with the line and what isn't translated:
+Each benchmark is a PowerShell script, timed from starting the shell to its end:
 
-- **PowerShell modules' own commands** that Proxy Terminal hasn't got, such as Azure's (`Az`, `TrustedSigning`), `Get-Counter`, and remoting (`Invoke-Command -ComputerName`). Your own script modules (`.psm1`) load as PowerShell loads them, when they can be translated.
-- **Classes** (`class`) and anything that compiles or reaches .NET in general (`Add-Type`, runspaces, PowerShell's own parser).
-- **.NET types, methods, cmdlet parameters and Pester commands** it hasn't got. It covers the common ones (strings, paths and files, collections, regular expressions, dates, processes, web requests, JSON, CSV and more), but not .NET as a whole.
-- **Arguments a cmdlet has no parameter for**, which PowerShell also rejects.
+| Benchmark | PowerShell | Proxy Terminal | Faster |
+|:---|---:|---:|---:|
+| Start and run one line | 173 ms | 1.8 ms | 98 times |
+| Write, list, read, and delete files | 581 ms | 12.9 ms | 45 times |
+| Filter, sort, and measure lists | 1,490 ms | 39.6 ms | 38 times |
+| Call functions | 989 ms | 27.8 ms | 36 times |
+| Write and read JSON | 274 ms | 7.8 ms | 35 times |
+| Build, split, and join text | 267 ms | 12.5 ms | 21 times |
+| Count with a hashtable | 282 ms | 29.5 ms | 10 times |
+| Counting loops and arithmetic | 466 ms | 90.0 ms | 5 times |
+
+These are the median of 25 runs on one Linux computer, with PowerShell 7.7.0 and proxsh 0.1.3, on 11 December 2026. The scripts are [on GitHub](https://github.com/StoicDreams/Terminal/tree/main/benchmarks), so you can time your own computer.
 
 </webui-page-segment>
 
-## Behavior that differs
+## Check a script first
 
 <webui-page-segment elevation="10">
 
-These run, but not exactly as in PowerShell:
+Most common scripts give the same output, but Proxy Terminal isn't a copy of PowerShell. `proxsh translate` reads a script without running it, and names each line it can't translate:
 
-- **An uncaught exception ends the whole script.** A failed conversion (`[int]"abc"`) or an exception from a .NET method (`[IO.File]::ReadAllText` of a file that isn't there, `"abc".Substring(10)`) stops a translated script with exit code 1, where PowerShell writes the error and carries on with the next line. Inside `try`, `catch` takes it as PowerShell's does. A cmdlet's own errors that PowerShell doesn't treat as exceptions (a file not found by `Get-Item`, `Write-Error`) carry on, as in PowerShell.
-- **Error messages look different.** They're written as one line with the file and line number, not in PowerShell's layout.
-- **Unix-style command names run Proxy Terminal's own commands.** `ls`, `cat`, `rm`, `cp`, `mv`, `mkdir`, `sort`, `sleep` and `touch` run Proxy Terminal's built-in commands of the same name on every computer. In PowerShell on Linux and macOS they run the system's programs, so flags only the system's programs know aren't understood.
-- **A hashtable keeps its keys in the order written.** `@{ b = 1; a = 2 }` lists `b` then `a`; PowerShell's order isn't predictable.
-- **Output is laid out as PowerShell lays it out, but not always identically.** Tables, lists, numbers, dates and colors follow PowerShell's formats. When a table is too wide, only its last column is shortened (with `…`), where PowerShell may narrow or drop columns. Output that isn't going to a terminal is 80 characters wide, as PowerShell's is.
-- **Text is sorted and compared in one culture.** Sorting and `-lt`/`-gt` follow .NET's invariant culture order for English letters, digits, punctuation and common accented Latin letters; other alphabets are ordered by character code.
-- **Some type names are shorter.** A generic collection's `.GetType().FullName`, and the type names written by `Export-Clixml`, aren't .NET's full assembly-qualified names. Casting to `[string[]]` doesn't turn each item into text.
-- **Relative paths given to .NET methods follow `Set-Location`.** `[IO.File]::ReadAllText('a.txt')` reads `a.txt` from the folder the script has moved to with `Set-Location` (or `cd`), as cmdlets do. PowerShell resolves them from the folder the process started in, so the two differ after a `Set-Location`.
-- **Regular expressions use Proxy Terminal's own engine.** It reads .NET's syntax, but a pattern that backtracks too long stops with an error rather than running on.
-- **Pester tests run with Proxy Terminal's own runner**, which covers Pester's common commands, Should operators and settings. A test file it can't translate runs with PowerShell's Pester when `pwsh` is installed, and fails without it.
+```powershell:counters.ps1
+Write-Host 'Before'
+if ($args[0] -eq 'cpu') { Get-Counter }
+Write-Host 'After'
+```
+
+```bash
+proxsh translate counters.ps1
+```
+
+```text:Output
+proxsh: counters.ps1 can't be translated: line 2: the cmdlet Get-Counter isn't translated
+```
+
+Running it goes as far as it can. A line that can't be translated only stops the script if it's reached:
+
+```bash
+proxsh counters.ps1
+echo "---"
+proxsh counters.ps1 cpu
+echo "The exit code was $?"
+```
+
+```text:Output
+Before
+After
+---
+Before
+Error: proxsh can't run this: the cmdlet Get-Counter isn't translated (/home/ada/app/counters.ps1, line 2)
+The exit code was 1
+```
 
 </webui-page-segment>
 
-## Choosing between proxsh and PowerShell
+## Convert a script
 
 <webui-page-segment elevation="10">
 
-**Use `proxsh`** for build, test and tooling scripts that use the commands above, where PowerShell isn't installed or where startup time matters. Translated scripts start and run much faster than in PowerShell.
+`proxsh translate` writes the script in Proxy Terminal's language. Save it to keep it as a `.proxsh` file:
 
-**Use `pwsh`** when a script needs a PowerShell module, classes or wider .NET, when it relies on carrying on after an exception it doesn't catch, or when its output must match PowerShell's exactly.
+```powershell:clean.ps1
+$old = Get-ChildItem logs -Filter *.log | Where-Object { $_.Length -gt 10 }
+foreach ($file in $old) {
+    Remove-Item $file.FullName
+    Write-Host "Deleted $($file.Name)" -ForegroundColor Green
+}
+```
 
-Whichever you choose, run the script both ways once and compare the output before relying on `proxsh` for it.
+```bash
+proxsh translate clean.ps1
+```
+
+```text:Output
+# proxsh: powershell
+let old = ls --filter "*.log" logs | where { $it.length > 10 }
+for file in $old {
+    rm $file.path
+    print -c green "Deleted $($file.name)"
+}
+```
+
+Keep the first line, `# proxsh: powershell`. It tells Proxy Terminal to run the file by PowerShell's rules, such as writing `True` with a capital and finding a hashtable's keys in any case.
+
+</webui-page-segment>
+
+## What it covers
+
+<webui-page-segment elevation="10">
+
+- **The language:** variables, every kind of string, hashtables, arrays, `if`, `switch`, every loop, functions with `param()` and typed or mandatory parameters, pipeline blocks, splatting, `try`, `catch`, `trap`, and script blocks.
+- **The everyday cmdlets:** files and folders, `Where-Object`, `ForEach-Object`, `Sort-Object`, `Group-Object`, `Measure-Object`, `Select-String`, `Format-Table`, JSON, CSV, XML, dates, processes, jobs, web requests, and more, with their aliases.
+- **The common .NET calls:** text methods, `[IO.Path]`, `[IO.File]`, `[math]`, `[regex]`, `[datetime]`, `[guid]`, `[Convert]`, and the `List`, `Dictionary`, `Queue`, `Stack`, `HashSet`, and `StringBuilder` collections.
+- **Your own modules:** `.psm1` files load when they can be translated.
+- **Pester tests:** see [Pester Tests](/products/proxy-terminal/pester).
+
+</webui-page-segment>
+
+## What it doesn't
+
+<webui-page-segment elevation="10">
+
+- Commands from PowerShell modules it hasn't got, such as Azure's `Az`, `Get-Counter`, and remoting with `Invoke-Command -ComputerName`.
+- Classes with a constructor, `$this`, or properties of their own. A class with only static members works.
+- `Add-Type`, runspaces, and .NET types beyond the common ones.
+
+</webui-page-segment>
+
+## What behaves differently
+
+<webui-page-segment elevation="10">
+
+- **An error nothing catches ends the script.** A failed `[int]"abc"` or a .NET method that throws stops it with exit code 1, where PowerShell shows the error and goes on. `try` and `catch` work as they do in PowerShell, and errors PowerShell treats as non-terminating, such as `Get-Item` of a missing file, carry on.
+- **Error messages are one line,** with the file and line number.
+- **`ls`, `cat`, `rm`, `cp`, `mv`, `mkdir`, `sort`, `sleep`, and `touch` are Proxy Terminal's own** on every computer. PowerShell on Linux and macOS runs the system's programs for these.
+- **A hashtable keeps the order you wrote it in.** PowerShell's order isn't predictable.
+- **Text is sorted by one set of rules on every computer:** .NET's invariant culture for English and common accented letters, and character codes for other alphabets.
+- **Relative paths given to .NET methods follow `Set-Location`.** PowerShell reads them from the folder it was started in.
+- **A regular expression that backtracks for too long stops with an error** instead of running on.
+- **Some type names are shorter,** such as a generic collection's `FullName`.
+
+</webui-page-segment>
+
+## When to use which
+
+<webui-page-segment elevation="10">
+
+**Use `proxsh`** for build, test, and tooling scripts, above all where PowerShell isn't installed or a script runs often enough for its start to matter.
+
+**Use PowerShell** when a script needs a module or .NET type that isn't covered, or its output must match PowerShell's exactly.
+
+Before you rely on `proxsh` for a script, run it both ways once and compare the output.
 
 </webui-page-segment>

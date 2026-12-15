@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-TXEVMBNVM5"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-TXEVMBNVM5');
+		}
+	</script>
+	<title>Proxy Terminal: Command Reference: Every built-in command</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+
+	<link href="Logo.svg?v=f97ffdf0c6" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=07b020f095">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/nunito.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=75ee400982" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#141c3d" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Every built-in Proxy Terminal command by subject, with its options and what it does, for files, text, data, lists, processes, and the web.">
+
+	<meta property="og:image" content="https://www.stoicdreams.com/img/stoic-dreams-share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Stoic Dreams: Software development tools, services, and best practices">
+	<meta property="og:title" content="Proxy Terminal: Command Reference: Every built-in command">
+	<meta property="og:url" content="https://www.stoicdreams.com/products/proxy-terminal/commands">
+	<meta property="og:description" content="Every built-in Proxy Terminal command by subject, with its options and what it does, for files, text, data, lists, processes, and the web.">
+
+	<meta name="twitter:title" content="Proxy Terminal: Command Reference: Every built-in command">
+	<meta name="twitter:url" content="https://www.stoicdreams.com/products/proxy-terminal/commands">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Every built-in Proxy Terminal command by subject, with its options and what it does, for files, text, data, lists, processes, and the web.">
+	<meta name="twitter:image" content="https://www.stoicdreams.com/img/stoic-dreams-share.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="canonical" href="https://www.stoicdreams.com/products/proxy-terminal/commands" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/account.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/account-sidebar.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alert.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/input-text.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/quote.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="ab79649397">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>Read this reference</h2>
+
+<p>Words in <code>[ ]</code> are optional, and <code>...</code> means one or more. Most commands take their last value from a pipe when you leave it out, so <code>upper "a"</code> and <code>"a" | upper</code> do the same.</p>
+<p><code>help</code> lists these commands in the shell, and <code>--help</code> after most of them shows how to use it, such as <code>sort --help</code>. (<code>echo</code> and <code>run</code> take everything after them as it is.)</p>
+
+<h2>Folders and files</h2>
+
+<p>With examples in <a href="/products/proxy-terminal/files">Files and Folders</a>.</p>
+<table><thead><tr><th style="text-align: left">Command</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>cd [folder]</code></td><td style="text-align: left">Changes the folder. Alone, goes home; <code>cd -</code> goes back.</td></tr>
+<tr><td style="text-align: left"><code>pwd</code></td><td style="text-align: left">The current folder.</td></tr>
+<tr><td style="text-align: left"><code>pushd folder</code></td><td style="text-align: left">Remembers the current folder and changes to another.</td></tr>
+<tr><td style="text-align: left"><code>popd</code></td><td style="text-align: left">Goes back to the folder <code>pushd</code> remembered.</td></tr>
+<tr><td style="text-align: left"><code>ls [-a] [-l] [-R] [-d] [--depth n] [--dirs] [--files] [--hidden] [--filter pattern] [--name] [paths]</code></td><td style="text-align: left">Lists files and folders. <code>-d</code> lists folders themselves, not what they hold, and <code>--name</code> gives only names.</td></tr>
+<tr><td style="text-align: left"><code>stat paths</code></td><td style="text-align: left">A file value for each path.</td></tr>
+<tr><td style="text-align: left"><code>cat [--lines] [--bytes] [--head n] [--tail n] files</code></td><td style="text-align: left">A file's text, lines, or bytes.</td></tr>
+<tr><td style="text-align: left"><code>save [-a] [-n] [-p] [--bytes] file [values]</code></td><td style="text-align: left">Writes to a file. <code>-a</code> adds, <code>-n</code> leaves off the line end, and <code>-p</code> makes its folders.</td></tr>
+<tr><td style="text-align: left"><code>tee [-a] [--var name] [file]</code></td><td style="text-align: left">Writes a copy to a file or variable and passes the values on.</td></tr>
+<tr><td style="text-align: left"><code>cp [-r] [-f] [-n] from... to</code></td><td style="text-align: left">Copies files, and folders with <code>-r</code>. <code>-n</code> won't replace.</td></tr>
+<tr><td style="text-align: left"><code>mv [-f] [-n] from... to</code></td><td style="text-align: left">Moves or renames. <code>-n</code> won't replace.</td></tr>
+<tr><td style="text-align: left"><code>rm [-r] [-f] paths</code></td><td style="text-align: left">Deletes files, and folders with <code>-r</code>. <code>-f</code> ignores ones not there.</td></tr>
+<tr><td style="text-align: left"><code>mkdir [-p] folders</code></td><td style="text-align: left">Makes folders.</td></tr>
+<tr><td style="text-align: left"><code>touch [-p] files</code></td><td style="text-align: left">Makes empty files, or marks ones there as changed now.</td></tr>
+<tr><td style="text-align: left"><code>truncate paths</code></td><td style="text-align: left">Empties files.</td></tr>
+<tr><td style="text-align: left"><code>link [--hard] [-f] target path</code></td><td style="text-align: left">Makes a symbolic link, or a hard one.</td></tr>
+<tr><td style="text-align: left"><code>exists [--file] [--dir] paths</code></td><td style="text-align: left">Whether every path exists, as <code>true</code> or <code>false</code>.</td></tr>
+<tr><td style="text-align: left"><code>test -e path</code></td><td style="text-align: left">Succeeds when a path exists. <code>-f</code> is for a file and <code>-d</code> for a folder. Outputs nothing.</td></tr>
+<tr><td style="text-align: left"><code>zip [--update] [--force] [--store] archive paths</code></td><td style="text-align: left">Makes a zip archive, or adds to one with <code>--update</code>.</td></tr>
+<tr><td style="text-align: left"><code>unzip [--force] archive [folder]</code></td><td style="text-align: left">Extracts a zip archive.</td></tr>
+<tr><td style="text-align: left"><code>tempfile [--ext .txt]</code></td><td style="text-align: left">Makes an empty temporary file and gives its path.</td></tr>
+<tr><td style="text-align: left"><code>tempdir [--new prefix]</code></td><td style="text-align: left">The temporary folder, or a new folder in it.</td></tr>
+<tr><td style="text-align: left"><code>file-mode path mode</code></td><td style="text-align: left">Sets a file's permissions on Linux and macOS, by names such as <code>"UserRead, UserWrite"</code>.</td></tr>
+<tr><td style="text-align: left"><code>unblock paths</code></td><td style="text-align: left">Takes off the mark Windows puts on downloaded files.</td></tr>
+</tbody></table>
+
+<h2>Paths</h2>
+
+<table><thead><tr><th style="text-align: left">Command</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>join-path parts...</code></td><td style="text-align: left">Joins parts with the computer's separator.</td></tr>
+<tr><td style="text-align: left"><code>basename [--stem] [--ext] path</code></td><td style="text-align: left">The last part, without its extension, or only its extension.</td></tr>
+<tr><td style="text-align: left"><code>dirname path</code></td><td style="text-align: left">The folder a path is in.</td></tr>
+<tr><td style="text-align: left"><code>realpath paths</code></td><td style="text-align: left">The whole path of something that exists.</td></tr>
+<tr><td style="text-align: left"><code>full-path [--is-rooted] [--is-qualified] [--root] [--from folder] path</code></td><td style="text-align: left">The whole path, whether it exists or not, or what kind of path it is.</td></tr>
+<tr><td style="text-align: left"><code>relative-path from to</code></td><td style="text-align: left">The way from one path to another.</td></tr>
+<tr><td style="text-align: left"><code>special-folder name</code></td><td style="text-align: left">A folder such as <code>Desktop</code> or <code>MyDocuments</code>.</td></tr>
+</tbody></table>
+
+<h2>Text</h2>
+
+<p>With examples in <a href="/products/proxy-terminal/text">Text and Data</a>.</p>
+<table><thead><tr><th style="text-align: left">Command</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>upper [text]</code></td><td style="text-align: left">In capitals.</td></tr>
+<tr><td style="text-align: left"><code>lower [text]</code></td><td style="text-align: left">In small letters.</td></tr>
+<tr><td style="text-align: left"><code>title-case [text]</code></td><td style="text-align: left">With a capital on each word.</td></tr>
+<tr><td style="text-align: left"><code>trim [chars] [text]</code></td><td style="text-align: left">Without spaces, or the characters you name, at either end.</td></tr>
+<tr><td style="text-align: left"><code>trim-start [chars] [text]</code></td><td style="text-align: left">The same, at the start only.</td></tr>
+<tr><td style="text-align: left"><code>trim-end [chars] [text]</code></td><td style="text-align: left">The same, at the end only.</td></tr>
+<tr><td style="text-align: left"><code>split [-r] [--count n] separator [text]</code></td><td style="text-align: left">Splits at a separator, or a regular expression with <code>-r</code>.</td></tr>
+<tr><td style="text-align: left"><code>join [separator]</code></td><td style="text-align: left">Joins the items into one text.</td></tr>
+<tr><td style="text-align: left"><code>lines</code></td><td style="text-align: left">Splits text into its lines.</td></tr>
+<tr><td style="text-align: left"><code>replace [-r] [-i] [-t] [--count n] from to [text]</code></td><td style="text-align: left">Replaces text. <code>-r</code> takes a regular expression, <code>-i</code> ignores capitals, and <code>-t</code> takes the replacement exactly as written.</td></tr>
+<tr><td style="text-align: left"><code>substr start [length] [text]</code></td><td style="text-align: left">Part of the text.</td></tr>
+<tr><td style="text-align: left"><code>len [value]</code></td><td style="text-align: left">How many characters, or items in a list.</td></tr>
+<tr><td style="text-align: left"><code>contains [-i] value [in]</code></td><td style="text-align: left">Whether text or a list has the value.</td></tr>
+<tr><td style="text-align: left"><code>starts-with [-i] start [text]</code></td><td style="text-align: left">Whether text starts with it.</td></tr>
+<tr><td style="text-align: left"><code>ends-with [-i] end [text]</code></td><td style="text-align: left">Whether text ends with it.</td></tr>
+<tr><td style="text-align: left"><code>index-of [--last] [--from n] value [text]</code></td><td style="text-align: left">Where it is, counting from 0, or -1.</td></tr>
+<tr><td style="text-align: left"><code>like [-c] [--not] pattern [text]</code></td><td style="text-align: left">Whether text matches a pattern with <code>*</code> and <code>?</code>. <code>-c</code> minds capitals.</td></tr>
+<tr><td style="text-align: left"><code>regex-match [-a] [-i] pattern [text]</code></td><td style="text-align: left">The first match, or all with <code>-a</code>, each with its <code>Value</code>, <code>Index</code>, and <code>Groups</code>.</td></tr>
+<tr><td style="text-align: left"><code>match-lines [-a] [-c] [-s] [-v] [-q] [--show] patterns [--path files]</code></td><td style="text-align: left">The lines that match. <code>-c</code> minds capitals, <code>-s</code> takes plain text, <code>-v</code> gives the lines that don't match, and <code>-q</code> says only whether any did.</td></tr>
+<tr><td style="text-align: left"><code>regex-escape [text]</code></td><td style="text-align: left">Text made safe to use in a regular expression.</td></tr>
+<tr><td style="text-align: left"><code>format template values</code></td><td style="text-align: left">Fills in <code>{0}</code>, <code>{1,8}</code>, and <code>{2:N2}</code>.</td></tr>
+<tr><td style="text-align: left"><code>chars [text]</code></td><td style="text-align: left">A list of the characters.</td></tr>
+<tr><td style="text-align: left"><code>char [--code] number</code></td><td style="text-align: left">The character with a number, or a character's number.</td></tr>
+</tbody></table>
+
+<h2>Data formats</h2>
+
+<table><thead><tr><th style="text-align: left">Command</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>from-json [text]</code></td><td style="text-align: left">Reads JSON.</td></tr>
+<tr><td style="text-align: left"><code>to-json [--compress] [--depth n] [value]</code></td><td style="text-align: left">Writes JSON.</td></tr>
+<tr><td style="text-align: left"><code>test-json [--path] [text]</code></td><td style="text-align: left">Whether text, or a file, is JSON.</td></tr>
+<tr><td style="text-align: left"><code>from-csv [-d delimiter] [--header names] [--path file] [text]</code></td><td style="text-align: left">Reads CSV, a map for each row.</td></tr>
+<tr><td style="text-align: left"><code>to-csv [-d delimiter] [--no-header] [--path file] [-a]</code></td><td style="text-align: left">Writes CSV.</td></tr>
+<tr><td style="text-align: left"><code>from-string-data [-d delimiter] [texts]</code></td><td style="text-align: left">Reads <code>name = value</code> lines as a map.</td></tr>
+<tr><td style="text-align: left"><code>select-xml --xpath path [--path] [texts or files]</code></td><td style="text-align: left">What an XPath finds in XML.</td></tr>
+<tr><td style="text-align: left"><code>to-xml [--depth n] [values]</code></td><td style="text-align: left">Writes values as XML.</td></tr>
+<tr><td style="text-align: left"><code>to-html [--fragment] [--list] [--property names] [--title t]</code></td><td style="text-align: left">Writes an HTML table or list.</td></tr>
+<tr><td style="text-align: left"><code>html-encode [-d] [text]</code></td><td style="text-align: left">Escapes text for HTML, or reads it back with <code>-d</code>.</td></tr>
+<tr><td style="text-align: left"><code>url-encode [text]</code></td><td style="text-align: left">Escapes text for an address.</td></tr>
+<tr><td style="text-align: left"><code>url-decode [text]</code></td><td style="text-align: left">Reads escaped text back.</td></tr>
+<tr><td style="text-align: left"><code>base64 [-d] [value]</code></td><td style="text-align: left">Writes Base64, or reads it with <code>-d</code>.</td></tr>
+<tr><td style="text-align: left"><code>bytes [-d] [--encoding name] [value]</code></td><td style="text-align: left">Text as bytes, or bytes as text with <code>-d</code>.</td></tr>
+<tr><td style="text-align: left"><code>hex [--path] [--count n] [--offset n] [values]</code></td><td style="text-align: left">Shows bytes in hex.</td></tr>
+<tr><td style="text-align: left"><code>hash [-a algorithm] [--key bytes] [--file] [values]</code></td><td style="text-align: left">A hash, by <code>sha256</code>, <code>sha512</code>, <code>sha384</code>, <code>sha1</code>, or <code>md5</code>.</td></tr>
+</tbody></table>
+
+<h2>Lists and maps</h2>
+
+<p>With examples in <a href="/products/proxy-terminal/lists">Lists</a>.</p>
+<table><thead><tr><th style="text-align: left">Command</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>where {block}</code></td><td style="text-align: left">The items the block is true for.</td></tr>
+<tr><td style="text-align: left"><code>each [--begin {block}] [--end {block}] {block}</code></td><td style="text-align: left">Runs the block for each item.</td></tr>
+<tr><td style="text-align: left"><code>sort [--by fields] [-r] [-u] [-i] [--case-sensitive]</code></td><td style="text-align: left">Sorts. <code>-r</code> puts the largest first, and <code>-u</code> keeps one of each.</td></tr>
+<tr><td style="text-align: left"><code>unique</code></td><td style="text-align: left">Each value once, in its order.</td></tr>
+<tr><td style="text-align: left"><code>first [n]</code></td><td style="text-align: left">The first item, or the first few.</td></tr>
+<tr><td style="text-align: left"><code>last [n]</code></td><td style="text-align: left">The last item, or the last few.</td></tr>
+<tr><td style="text-align: left"><code>skip n</code></td><td style="text-align: left">All but the first few.</td></tr>
+<tr><td style="text-align: left"><code>reverse</code></td><td style="text-align: left">Last to first.</td></tr>
+<tr><td style="text-align: left"><code>count</code></td><td style="text-align: left">How many items.</td></tr>
+<tr><td style="text-align: left"><code>sum [--by field]</code></td><td style="text-align: left">The total.</td></tr>
+<tr><td style="text-align: left"><code>min [--by field]</code></td><td style="text-align: left">The smallest.</td></tr>
+<tr><td style="text-align: left"><code>max [--by field]</code></td><td style="text-align: left">The largest.</td></tr>
+<tr><td style="text-align: left"><code>measure [--by field] [--sum] [--average] [--maximum] [--minimum]</code></td><td style="text-align: left">All of those at once.</td></tr>
+<tr><td style="text-align: left"><code>get field</code></td><td style="text-align: left">One field of each item.</td></tr>
+<tr><td style="text-align: left"><code>pick [--exclude names] fields</code></td><td style="text-align: left">A map of several fields of each item.</td></tr>
+<tr><td style="text-align: left"><code>group [--by fields]</code></td><td style="text-align: left">Groups, each with its <code>Name</code>, <code>Count</code>, and <code>Group</code>.</td></tr>
+<tr><td style="text-align: left"><code>compare [--include-equal] reference [difference]</code></td><td style="text-align: left">What differs between two lists.</td></tr>
+<tr><td style="text-align: left"><code>range [--up] [--down] from to</code></td><td style="text-align: left">The whole numbers from one to another.</td></tr>
+<tr><td style="text-align: left"><code>list [values]</code></td><td style="text-align: left">One list, even of one item or none.</td></tr>
+<tr><td style="text-align: left"><code>entries [map]</code></td><td style="text-align: left">A map's entries, each with a <code>Key</code> and <code>Value</code>.</td></tr>
+<tr><td style="text-align: left"><code>map-of key value ...</code></td><td style="text-align: left">A map made from keys and values.</td></tr>
+<tr><td style="text-align: left"><code>members [value]</code></td><td style="text-align: left">The names of a value's fields.</td></tr>
+<tr><td style="text-align: left"><code>clone [value]</code></td><td style="text-align: left">A copy of a list or map.</td></tr>
+<tr><td style="text-align: left"><code>var-set name [keys...] += value</code></td><td style="text-align: left">Adds to, or with <code>=</code> sets, part of a variable.</td></tr>
+<tr><td style="text-align: left"><code>var-shift name</code></td><td style="text-align: left">Takes the first item out of a list.</td></tr>
+<tr><td style="text-align: left"><code>var-pop name</code></td><td style="text-align: left">Takes the last item out of a list.</td></tr>
+<tr><td style="text-align: left"><code>var-add-unique [-i] name value</code></td><td style="text-align: left">Adds a value unless it's there.</td></tr>
+<tr><td style="text-align: left"><code>var-remove [-a] [-i] name value</code></td><td style="text-align: left">Takes a value out.</td></tr>
+<tr><td style="text-align: left"><code>update-list [--add list] [--remove list] list</code></td><td style="text-align: left">A list with items added and removed.</td></tr>
+</tbody></table>
+
+<h2>Numbers, dates, and versions</h2>
+
+<table><thead><tr><th style="text-align: left">Command</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>int [value]</code></td><td style="text-align: left">A whole number.</td></tr>
+<tr><td style="text-align: left"><code>float [value]</code></td><td style="text-align: left">A number.</td></tr>
+<tr><td style="text-align: left"><code>str [value]</code></td><td style="text-align: left">Text.</td></tr>
+<tr><td style="text-align: left"><code>bool [value]</code></td><td style="text-align: left"><code>true</code> or <code>false</code>.</td></tr>
+<tr><td style="text-align: left"><code>round [value] [digits]</code></td><td style="text-align: left">Rounds a number.</td></tr>
+<tr><td style="text-align: left"><code>math name numbers</code></td><td style="text-align: left"><code>floor</code>, <code>ceiling</code>, <code>abs</code>, <code>min</code>, <code>max</code>, <code>sqrt</code>, <code>pow</code>, <code>truncate</code>, <code>log</code>, <code>log10</code>, <code>exp</code>, or <code>sign</code>.</td></tr>
+<tr><td style="text-align: left"><code>bits name a [b]</code></td><td style="text-align: left"><code>and</code>, <code>or</code>, <code>xor</code>, <code>shl</code>, <code>shr</code>, or <code>not</code>.</td></tr>
+<tr><td style="text-align: left"><code>random [--min n] [--max n] [--count n] [--secure]</code></td><td style="text-align: left">A random number, or random items from the input.</td></tr>
+<tr><td style="text-align: left"><code>guid [--v7]</code></td><td style="text-align: left">A new GUID.</td></tr>
+<tr><td style="text-align: left"><code>date [-u] [--format text] [--parse text] [--unix]</code></td><td style="text-align: left">Now, or a date read from text.</td></tr>
+<tr><td style="text-align: left"><code>date-add [--years n] [--months n] [--days n] [--hours n] [--minutes n] [--seconds n] [date]</code></td><td style="text-align: left">Moves a date. Negative numbers go back.</td></tr>
+<tr><td style="text-align: left"><code>date-set [--year n] [--month n] [--day n] [--hour n] [--minute n] [date]</code></td><td style="text-align: left">Changes parts of a date.</td></tr>
+<tr><td style="text-align: left"><code>span [--days n] [--hours n] [--minutes n] [--seconds n] [text]</code></td><td style="text-align: left">A length of time.</td></tr>
+<tr><td style="text-align: left"><code>stopwatch new --start</code></td><td style="text-align: left">A stopwatch. <code>stopwatch elapsed</code> reads it.</td></tr>
+<tr><td style="text-align: left"><code>timezone [--id ids] [--list]</code></td><td style="text-align: left">The computer's time zone, or others.</td></tr>
+<tr><td style="text-align: left"><code>version [text]</code></td><td style="text-align: left">A version, compared number by number.</td></tr>
+</tbody></table>
+
+<h2>Scripts and the shell</h2>
+
+<p>With examples in <a href="/products/proxy-terminal/language">Language</a> and <a href="/products/proxy-terminal/scripts">Scripts</a>.</p>
+<table><thead><tr><th style="text-align: left">Command</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>echo values</code></td><td style="text-align: left">Outputs values.</td></tr>
+<tr><td style="text-align: left"><code>print [-c color] [-b color] [-n] [--warning] values</code></td><td style="text-align: left">Writes to the screen, not the output.</td></tr>
+<tr><td style="text-align: left"><code>eprint [-c color] values</code></td><td style="text-align: left">Writes to the errors.</td></tr>
+<tr><td style="text-align: left"><code>run command [args]</code></td><td style="text-align: left">Runs a block, a script, or a command named by a value.</td></tr>
+<tr><td style="text-align: left"><code>run-own script [args]</code></td><td style="text-align: left">Runs a script on its own, so an error in it doesn't stop this one.</td></tr>
+<tr><td style="text-align: left"><code>source file [args]</code></td><td style="text-align: left">Runs a script in this one, keeping its functions and variables.</td></tr>
+<tr><td style="text-align: left"><code>set [-e] [stop-on-error]</code></td><td style="text-align: left">Chooses what stops the script. <code>+e</code> and <code>+stop-on-error</code> undo it. Alone, lists the variables.</td></tr>
+<tr><td style="text-align: left"><code>with-stop {block}</code></td><td style="text-align: left">Runs a block that stops at its first failing command.</td></tr>
+<tr><td style="text-align: left"><code>error message</code></td><td style="text-align: left">Fails with a message.</td></tr>
+<tr><td style="text-align: left"><code>true</code></td><td style="text-align: left">Succeeds.</td></tr>
+<tr><td style="text-align: left"><code>false</code></td><td style="text-align: left">Fails.</td></tr>
+<tr><td style="text-align: left"><code>ignore</code></td><td style="text-align: left">Discards the input.</td></tr>
+<tr><td style="text-align: left"><code>sleep seconds</code></td><td style="text-align: left">Waits.</td></tr>
+<tr><td style="text-align: left"><code>clear</code></td><td style="text-align: left">Clears the screen.</td></tr>
+<tr><td style="text-align: left"><code>history</code></td><td style="text-align: left">What you ran before.</td></tr>
+<tr><td style="text-align: left"><code>help [command]</code></td><td style="text-align: left">Lists the commands.</td></tr>
+<tr><td style="text-align: left"><code>transcript start [-a] file</code></td><td style="text-align: left">Writes what the script shows to a file, until <code>transcript stop</code>.</td></tr>
+<tr><td style="text-align: left"><code>read-line [--secret] [prompt]</code></td><td style="text-align: left">Asks for a line of text.</td></tr>
+<tr><td style="text-align: left"><code>splat value</code></td><td style="text-align: left">A map's entries as <code>-name value</code> words.</td></tr>
+</tbody></table>
+
+<h2>Programs and processes</h2>
+
+<p>With examples in <a href="/products/proxy-terminal/programs">Programs and Jobs</a>.</p>
+<table><thead><tr><th style="text-align: left">Command</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>env</code></td><td style="text-align: left">The environment, a <code>NAME=value</code> line each.</td></tr>
+<tr><td style="text-align: left"><code>env-var [--set] [--remove] [--target name] name [value]</code></td><td style="text-align: left">One environment variable, or your account's saved ones on Windows.</td></tr>
+<tr><td style="text-align: left"><code>which [--info] [--program] names</code></td><td style="text-align: left">Where programs are.</td></tr>
+<tr><td style="text-align: left"><code>start [--wait] [--no-shell] [--capture] [--dir folder] [--out file] [--err file] [--in file] [--passthru] program [args]</code></td><td style="text-align: left">Starts a program, or opens an address or document.</td></tr>
+<tr><td style="text-align: left"><code>ps [--id n] [--name pattern]</code></td><td style="text-align: left">The running processes.</td></tr>
+<tr><td style="text-align: left"><code>kill ids</code></td><td style="text-align: left">Stops processes.</td></tr>
+<tr><td style="text-align: left"><code>wait-pid [--timeout secs] ids</code></td><td style="text-align: left">Waits for processes to end.</td></tr>
+<tr><td style="text-align: left"><code>proc-exit process</code></td><td style="text-align: left">A started program's exit code.</td></tr>
+<tr><td style="text-align: left"><code>proc-exited process</code></td><td style="text-align: left">Whether a process has ended.</td></tr>
+<tr><td style="text-align: left"><code>proc-output [--errors] process</code></td><td style="text-align: left">What a program started with <code>--capture</code> wrote.</td></tr>
+<tr><td style="text-align: left"><code>job start [--name n] [--dir folder] [--using map] script</code></td><td style="text-align: left">Runs a script in the background. <code>job get</code>, <code>wait</code>, <code>receive</code>, <code>stop</code>, and <code>remove</code> work with them.</td></tr>
+</tbody></table>
+
+<h2>Web and network</h2>
+
+<p>With examples in <a href="/products/proxy-terminal/system">Web and System</a>.</p>
+<table><thead><tr><th style="text-align: left">Command</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>fetch [-o file] [-X method] [-H header] [-d body] [--json] [--full] [--skip-http-error-check] [--max-redirects n] url</code></td><td style="text-align: left">Makes a web request. Needs <code>curl</code>.</td></tr>
+<tr><td style="text-align: left"><code>mail --from address --to addresses [--subject s] [--body text] [--attach files] [--server host]</code></td><td style="text-align: left">Sends an email. Needs <code>curl</code>.</td></tr>
+<tr><td style="text-align: left"><code>ports [--port n]</code></td><td style="text-align: left">The TCP ports being listened on.</td></tr>
+<tr><td style="text-align: left"><code>free-port</code></td><td style="text-align: left">A TCP port nothing is using.</td></tr>
+<tr><td style="text-align: left"><code>ping-host [--count n] [--timeout secs] [--tcp-port n] hosts</code></td><td style="text-align: left">Pings hosts, or tries a port on them.</td></tr>
+<tr><td style="text-align: left"><code>ip-addresses</code></td><td style="text-align: left">The computer's addresses.</td></tr>
+<tr><td style="text-align: left"><code>net-interfaces</code></td><td style="text-align: left">The computer's network interfaces.</td></tr>
+</tbody></table>
+
+<h2>The computer</h2>
+
+<table><thead><tr><th style="text-align: left">Command</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>clip [--get] [-a] [values]</code></td><td style="text-align: left">Copies to the clipboard, or reads it.</td></tr>
+<tr><td style="text-align: left"><code>host-name</code></td><td style="text-align: left">The computer's name.</td></tr>
+<tr><td style="text-align: left"><code>cpu-count</code></td><td style="text-align: left">How many processors it has.</td></tr>
+<tr><td style="text-align: left"><code>uptime [--since]</code></td><td style="text-align: left">How long it has been on.</td></tr>
+<tr><td style="text-align: left"><code>is-admin</code></td><td style="text-align: left">Whether the script runs as an administrator, or root.</td></tr>
+<tr><td style="text-align: left"><code>set-date [--adjust span] [date]</code></td><td style="text-align: left">Sets the clock. Needs an administrator.</td></tr>
+<tr><td style="text-align: left"><code>registry get path [name]</code></td><td style="text-align: left">Reads the Windows registry. <code>registry set</code> and <code>registry remove</code> change it.</td></tr>
+<tr><td style="text-align: left"><code>win-events [--log names] [--max n]</code></td><td style="text-align: left">Entries from the Windows event log.</td></tr>
+<tr><td style="text-align: left"><code>shortcut link</code></td><td style="text-align: left">Saves a Windows shortcut.</td></tr>
+</tbody></table>
+
+<h2>For translated PowerShell</h2>
+
+<p>A translated script uses these to act as PowerShell does. You can use them in your own scripts too, but you rarely need to.</p>
+<table><thead><tr><th style="text-align: left">Command</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>format-table [--list] [--property names] [values]</code></td><td style="text-align: left">Lays values out as PowerShell's tables and lists, in a translated script.</td></tr>
+<tr><td style="text-align: left"><code>out-string [--stream] [--width n] [values]</code></td><td style="text-align: left">Values as the text they're shown as.</td></tr>
+<tr><td style="text-align: left"><code>object [map]</code></td><td style="text-align: left">A map as a PowerShell object.</td></tr>
+<tr><td style="text-align: left"><code>ordered [map]</code></td><td style="text-align: left">A map as an ordered dictionary.</td></tr>
+<tr><td style="text-align: left"><code>is-type value type</code></td><td style="text-align: left">Whether a value is of a PowerShell type.</td></tr>
+<tr><td style="text-align: left"><code>type-name [--full] value</code></td><td style="text-align: left">The .NET type a value would be.</td></tr>
+<tr><td style="text-align: left"><code>to-clixml [--path file] [values]</code></td><td style="text-align: left">Writes PowerShell's CLIXML.</td></tr>
+<tr><td style="text-align: left"><code>from-clixml [--path] [texts]</code></td><td style="text-align: left">Reads PowerShell's CLIXML.</td></tr>
+<tr><td style="text-align: left"><code>secure new</code></td><td style="text-align: left">Makes a SecureString. <code>read</code>, <code>plain</code>, and <code>save</code> work with them.</td></tr>
+<tr><td style="text-align: left"><code>credential [--user name] [--message m]</code></td><td style="text-align: left">Asks for a user name and password.</td></tr>
+<tr><td style="text-align: left"><code>psdrive [names]</code></td><td style="text-align: left">PowerShell's drives.</td></tr>
+<tr><td style="text-align: left"><code>verbs [--verb patterns]</code></td><td style="text-align: left">PowerShell's approved verbs.</td></tr>
+</tbody></table>
+<p>Commands starting with <code>pester-</code>, <code>dotnet-</code>, <code>ps-</code>, and <code>ref-</code> are for translated scripts only, and change as the translator does.</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Stoic Dreams Website Logo" text="Stoic" text2="Dreams" style="--color-title:#2430d4"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Proxy Terminal: Command Reference</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Every built-in command</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<app-account></app-account>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2010" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-quote theme="success" cite="Erik Gassler">
+				If you find Stoic Dreams tools useful, please consider supporting the project via [GitHub Sponsors](https://github.com/sponsors/StoicDreams). Every contribution helps me build more utilities for the community.
+			</webui-quote>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Stoic Dreams</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/sponsors" icon="heart|fill|shade:tri">Sponsors</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

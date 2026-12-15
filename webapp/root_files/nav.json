@@ -30,11 +30,11 @@
             },
             {
                 "name": "Proxy Terminal",
-                "icon": "window_terminal",
+                "icon": "window_terminal|bordered",
                 "children": [
                     {
                         "name": "About Proxy Terminal",
-                        "icon": "window_terminal",
+                        "icon": "window_terminal|bordered",
                         "url": "/products/proxy-terminal"
                     },
                     {
@@ -43,9 +43,69 @@
                         "url": "/products/proxy-terminal/getting-started"
                     },
                     {
+                        "name": "The Prompt",
+                        "icon": "terminal",
+                        "url": "/products/proxy-terminal/prompt"
+                    },
+                    {
+                        "name": "Language",
+                        "icon": "code",
+                        "url": "/products/proxy-terminal/language"
+                    },
+                    {
+                        "name": "Scripts",
+                        "icon": "file_terminal|bordered",
+                        "url": "/products/proxy-terminal/scripts"
+                    },
+                    {
+                        "name": "Files and Folders",
+                        "icon": "folder",
+                        "url": "/products/proxy-terminal/files"
+                    },
+                    {
+                        "name": "Text and Data",
+                        "icon": "database",
+                        "url": "/products/proxy-terminal/text"
+                    },
+                    {
+                        "name": "Lists",
+                        "icon": "list",
+                        "url": "/products/proxy-terminal/lists"
+                    },
+                    {
+                        "name": "Programs and Jobs",
+                        "icon": "play",
+                        "url": "/products/proxy-terminal/programs"
+                    },
+                    {
+                        "name": "Web and System",
+                        "icon": "globe",
+                        "url": "/products/proxy-terminal/system"
+                    },
+                    {
+                        "name": "Recipes",
+                        "icon": "book",
+                        "url": "/products/proxy-terminal/recipes"
+                    },
+                    {
                         "name": "PowerShell Scripts",
-                        "icon": "arrows_left_right",
+                        "icon": "file_code|bordered",
                         "url": "/products/proxy-terminal/powershell"
+                    },
+                    {
+                        "name": "Pester Tests",
+                        "icon": "circle_check|bordered",
+                        "url": "/products/proxy-terminal/pester"
+                    },
+                    {
+                        "name": "Rust Library",
+                        "icon": "cube",
+                        "url": "/products/proxy-terminal/library"
+                    },
+                    {
+                        "name": "Command Reference",
+                        "icon": "book-open",
+                        "url": "/products/proxy-terminal/commands"
                     }
                 ]
             },

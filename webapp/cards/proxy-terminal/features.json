@@ -1,37 +1,47 @@
 [
     {
-        "name": "A real terminal",
-        "avatar": "terminal",
-        "body": "Every terminal runs in a pseudo-terminal, so tools see a real terminal and keep their colors, progress redraws, and prompts."
-    },
-    {
-        "name": "Runs .proxsh files",
-        "avatar": "file_terminal",
-        "body": "The proxsh command runs .proxsh files, so the work you repeat is saved in a file you can run again or share."
-    },
-    {
-        "name": "Drawn natively",
-        "avatar": "bolt",
-        "body": "The screen is drawn in Rust with the same terminal engine as Alacritty, not in a web page, so output stays fast however much there is."
-    },
-    {
-        "name": "Your environment, up to date",
-        "avatar": "refresh",
-        "body": "New terminals get your environment as a new login would, so a tool you just installed works without signing out first."
-    },
-    {
-        "name": "Windows, Mac, and Linux",
+        "name": "One script for every computer",
         "avatar": "laptop",
-        "body": "One app that works the same on every computer your team uses."
+        "body": "The commands are built in, so a script doesn't depend on which tools Windows, macOS, or Linux came with."
     },
     {
-        "name": "Works with Task Proxy",
-        "avatar": "link",
-        "body": "Built from the terminals in Task Proxy, and made to run on its own when Task Proxy isn't what you need."
+        "name": "Values, not just text",
+        "avatar": "cube",
+        "body": "Commands pass on files, numbers, lists, and maps. Sort by size or read a field by its name, with no columns to cut."
     },
     {
-        "name": "Built in the open",
+        "name": "A language you already know",
+        "avatar": "code",
+        "body": "cd, ls, pipes, && and || work as you expect, beside if, for, functions, and try and catch that read plainly."
+    },
+    {
+        "name": "Runs PowerShell scripts",
+        "avatar": "file_code|bordered",
+        "body": "Run the .ps1 files you have without installing PowerShell, or convert them to keep. Most common scripts work as they are."
+    },
+    {
+        "name": "Starts at once",
+        "avatar": "bolt",
+        "body": "A PowerShell script starts and finishes in about 2 ms, where PowerShell took 173 ms on the same computer."
+    },
+    {
+        "name": "Data built in",
+        "avatar": "database",
+        "body": "Read and write JSON, CSV, XML, and dates, search with regular expressions, and make hashes, with nothing to install."
+    },
+    {
+        "name": "Work side by side",
+        "avatar": "layers",
+        "body": "Run jobs at the same time, start programs and read their output, and find what is using a port."
+    },
+    {
+        "name": "Tests your scripts",
+        "avatar": "circle_check|bordered",
+        "body": "Run Pester tests with the runner that's built in, and fail the build when one fails."
+    },
+    {
+        "name": "Small and open",
         "avatar": "github",
-        "body": "Its code is on GitHub, where you can follow the work as it happens."
+        "body": "One program of about 4 MB, free to use under the MIT or Apache 2.0 license, with its code on GitHub."
     }
 ]

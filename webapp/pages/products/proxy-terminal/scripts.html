@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-TXEVMBNVM5"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-TXEVMBNVM5');
+		}
+	</script>
+	<title>Proxy Terminal: Scripts: Arguments, other scripts, and exit codes</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+
+	<link href="Logo.svg?v=f97ffdf0c6" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=07b020f095">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/nunito.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=75ee400982" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#141c3d" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Write Proxy Terminal scripts: named arguments and switches, shared functions, calling other scripts, exit codes, and GitHub Actions.">
+
+	<meta property="og:image" content="https://www.stoicdreams.com/img/stoic-dreams-share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Stoic Dreams: Software development tools, services, and best practices">
+	<meta property="og:title" content="Proxy Terminal: Scripts: Arguments, other scripts, and exit codes">
+	<meta property="og:url" content="https://www.stoicdreams.com/products/proxy-terminal/scripts">
+	<meta property="og:description" content="Write Proxy Terminal scripts: named arguments and switches, shared functions, calling other scripts, exit codes, and GitHub Actions.">
+
+	<meta name="twitter:title" content="Proxy Terminal: Scripts: Arguments, other scripts, and exit codes">
+	<meta name="twitter:url" content="https://www.stoicdreams.com/products/proxy-terminal/scripts">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Write Proxy Terminal scripts: named arguments and switches, shared functions, calling other scripts, exit codes, and GitHub Actions.">
+	<meta name="twitter:image" content="https://www.stoicdreams.com/img/stoic-dreams-share.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="canonical" href="https://www.stoicdreams.com/products/proxy-terminal/scripts" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/account.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/account-sidebar.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alert.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/content.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/input-text.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/quote.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="e83dcedbb8">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>Name a script's arguments</h2>
+
+<p>A <code>params</code> line at the top names the arguments, as a function does. Switches, which are on or off, start with <code>--</code>, and <code>...name</code> takes the rest. Use letters, digits, and underscores in the names:</p>
+<pre><code class="language-proxsh:deploy.proxsh">params(target = "staging", --preview, ...services)
+
+if $preview { print "Preview only" }
+print "Deploying to $target"
+for service in $services { print "- $service" }
+</code></pre>
+<pre><code class="language-bash">proxsh deploy.proxsh
+proxsh deploy.proxsh production --preview web api
+proxsh deploy.proxsh --target testing
+</code></pre>
+<pre><code class="language-text:Output">Deploying to staging
+Preview only
+Deploying to production
+- web
+- api
+Deploying to testing
+</code></pre>
+
+<h2>Read arguments by position</h2>
+
+<p>Without <code>params</code>, the arguments are <code>$1</code>, <code>$2</code>, and so on, and <code>$args</code> is all of them:</p>
+<pre><code class="language-proxsh:show.proxsh">echo "First: $1"
+echo "Count: $(len $args)"
+for arg in $args { echo "- $arg" }
+</code></pre>
+<pre><code class="language-bash">proxsh show.proxsh one "two words"
+</code></pre>
+<pre><code class="language-text:Output">First: one
+Count: 2
+- one
+- two words
+</code></pre>
+
+<h2>Values every script has</h2>
+
+<table><thead><tr><th style="text-align: left">Name</th><th style="text-align: left">What it holds</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>$scriptdir</code></td><td style="text-align: left">The folder the script is in.</td></tr>
+<tr><td style="text-align: left"><code>$scriptpath</code></td><td style="text-align: left">The script's full path.</td></tr>
+<tr><td style="text-align: left"><code>$0</code></td><td style="text-align: left">The script, as it was run.</td></tr>
+<tr><td style="text-align: left"><code>$args</code>, <code>$1</code>, <code>$2</code></td><td style="text-align: left">The arguments.</td></tr>
+<tr><td style="text-align: left"><code>$?</code></td><td style="text-align: left">The last command's exit code.</td></tr>
+<tr><td style="text-align: left"><code>$exitcode</code></td><td style="text-align: left">The last program's exit code.</td></tr>
+<tr><td style="text-align: left"><code>$os</code></td><td style="text-align: left"><code>linux</code>, <code>macos</code>, or <code>windows</code>.</td></tr>
+<tr><td style="text-align: left"><code>$arch</code></td><td style="text-align: left">The processor, such as <code>X64</code>.</td></tr>
+<tr><td style="text-align: left"><code>$HOME</code></td><td style="text-align: left">Your home folder, on every computer.</td></tr>
+<tr><td style="text-align: left"><code>$pid</code></td><td style="text-align: left">The id of the process running the script.</td></tr>
+</tbody></table>
+<p>Start with <code>cd $scriptdir</code> when a script works with files beside it, so it works wherever it's run from.</p>
+
+<h2>Share functions between scripts</h2>
+
+<p><code>source</code> runs another script in this one, so its functions and variables stay:</p>
+<pre><code class="language-proxsh:tools.proxsh">let company = "Example Ltd"
+fn heading(text) { echo "== $text ==" }
+</code></pre>
+<pre><code class="language-proxsh">source tools.proxsh
+heading "Report for $company"
+</code></pre>
+<pre><code class="language-text:Output">== Report for Example Ltd ==
+</code></pre>
+
+<h2>Run another script</h2>
+
+<p>Run a script by its path. It has its own variables, and its exit code is <code>$?</code>:</p>
+<pre><code class="language-proxsh:check.proxsh">params(file)
+if !(exists $file) { exit 3 }
+echo "$file is there"
+</code></pre>
+<pre><code class="language-proxsh">./check.proxsh Cargo.toml
+./check.proxsh missing.txt
+echo "The exit code was $?"
+</code></pre>
+<pre><code class="language-text:Output">Cargo.toml is there
+The exit code was 3
+</code></pre>
+<p>An error the other script doesn't catch stops this one too. Use <code>run-own</code> to carry on, as if it were a separate program:</p>
+<pre><code class="language-proxsh:broken.proxsh">throw "no network"
+</code></pre>
+<pre><code class="language-proxsh">run-own broken.proxsh 2&gt; /dev/null
+echo "Carried on, with exit code $?"
+</code></pre>
+<pre><code class="language-text:Output">Carried on, with exit code 1
+</code></pre>
+
+<h2>Make a script a command</h2>
+
+<p>On Linux and macOS, start the script with this line, then make it executable with <code>chmod +x report.proxsh</code>:</p>
+<pre><code class="language-proxsh:report.proxsh">#!/usr/bin/env proxsh
+echo "There are $(ls --files | count) files here"
+</code></pre>
+<pre><code class="language-bash">chmod +x report.proxsh
+./report.proxsh
+</code></pre>
+<pre><code class="language-text:Output">There are 4 files here
+</code></pre>
+
+<h2>Use it in GitHub Actions</h2>
+
+<p>Install <code>proxsh</code> in a step, then run your scripts with it on any runner:</p>
+<pre><code class="language-yaml">jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo install proxsh
+      - run: proxsh build.proxsh
+</code></pre>
+<p>To write a step's PowerShell in the workflow and run it with Proxy Terminal, set the step's shell:</p>
+<pre><code class="language-yaml">      - shell: proxsh -NoProfile -File {0}
+        run: |
+          Write-Host "Built by proxsh"
+</code></pre>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Stoic Dreams Website Logo" text="Stoic" text2="Dreams" style="--color-title:#2430d4"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Proxy Terminal: Scripts</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Arguments, other scripts, and exit codes</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<app-account></app-account>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2010" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-quote theme="success" cite="Erik Gassler">
+				If you find Stoic Dreams tools useful, please consider supporting the project via [GitHub Sponsors](https://github.com/sponsors/StoicDreams). Every contribution helps me build more utilities for the community.
+			</webui-quote>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Stoic Dreams</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/sponsors" icon="heart|fill|shade:tri">Sponsors</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

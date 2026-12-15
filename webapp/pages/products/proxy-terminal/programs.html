@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-TXEVMBNVM5"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-TXEVMBNVM5');
+		}
+	</script>
+	<title>Proxy Terminal: Programs and Jobs: Run, capture, and run at once</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+
+	<link href="Logo.svg?v=f97ffdf0c6" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=07b020f095">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/nunito.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=75ee400982" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#141c3d" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Run programs from Proxy Terminal: capture output, check exit codes, set their environment, start processes, and run jobs side by side.">
+
+	<meta property="og:image" content="https://www.stoicdreams.com/img/stoic-dreams-share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Stoic Dreams: Software development tools, services, and best practices">
+	<meta property="og:title" content="Proxy Terminal: Programs and Jobs: Run, capture, and run at once">
+	<meta property="og:url" content="https://www.stoicdreams.com/products/proxy-terminal/programs">
+	<meta property="og:description" content="Run programs from Proxy Terminal: capture output, check exit codes, set their environment, start processes, and run jobs side by side.">
+
+	<meta name="twitter:title" content="Proxy Terminal: Programs and Jobs: Run, capture, and run at once">
+	<meta name="twitter:url" content="https://www.stoicdreams.com/products/proxy-terminal/programs">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Run programs from Proxy Terminal: capture output, check exit codes, set their environment, start processes, and run jobs side by side.">
+	<meta name="twitter:image" content="https://www.stoicdreams.com/img/stoic-dreams-share.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="canonical" href="https://www.stoicdreams.com/products/proxy-terminal/programs" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/account.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/account-sidebar.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alert.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/content.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/input-text.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/quote.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="699a799daf">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>Run a program</h2>
+
+<p>Type its name. Its exit code is <code>$?</code>, and <code>$exitcode</code> keeps it while built-in commands run:</p>
+<pre><code class="language-proxsh">git no-such-command 2&gt; /dev/null
+echo "checking"
+echo "Git ended with $exitcode"
+</code></pre>
+<pre><code class="language-text:Output">checking
+Git ended with 1
+</code></pre>
+<p>A list becomes one argument for each item, so there's nothing to quote:</p>
+<pre><code class="language-proxsh">let options = ["-c", "user.name=Ada Lovelace", "config", "user.name"]
+git $options
+</code></pre>
+<pre><code class="language-text:Output">Ada Lovelace
+</code></pre>
+
+<h2>Capture its output</h2>
+
+<p>Round brackets give the output, as text or a list of lines:</p>
+<pre><code class="language-proxsh">let author = (git -c user.name=Ada config user.name)
+"The author is $author"
+git no-such-command 2&gt;&amp;1 | first
+</code></pre>
+<pre><code class="language-text:Output">The author is Ada
+git: 'no-such-command' is not a git command. See 'git --help'.
+</code></pre>
+
+<h2>Choose a program as the script runs</h2>
+
+<p><code>run</code> runs a command named by a value. <code>^</code> before a name runs the program, even when a built-in command has that name:</p>
+<pre><code class="language-proxsh">let tool = "git"
+if which $tool &gt; /dev/null { run $tool -c user.name=Ada config user.name }
+which ls
+^echo "from the echo program"
+</code></pre>
+<pre><code class="language-text:Output">Ada
+ls
+from the echo program
+</code></pre>
+<p><code>which</code> says where a program is, or names the built-in command, and fails when there's neither.</p>
+
+<h2>Set environment variables</h2>
+
+<p><code>export</code> sets a variable for the programs run after it, and <code>unset</code> removes it:</p>
+<pre><code class="language-proxsh">export GREETING = "hello"
+$env.GREETING
+env | where { $it | starts-with "GREETING" }
+unset GREETING
+$env.GREETING == null
+</code></pre>
+<pre><code class="language-text:Output">hello
+GREETING=hello
+true
+</code></pre>
+<p><code>$env.NAME</code> reads only the environment. <code>$NAME</code> reads your own variable first.</p>
+
+<h2>Start a program and carry on</h2>
+
+<p><code>start</code> doesn't wait. Keep what it gives you to wait for it, read its output, or stop it. The options for <code>start</code> go before the program's name:</p>
+<pre><code class="language-proxsh">let server = (start --capture --passthru git -c user.name=Ada config user.name)
+echo "started"
+wait-pid $server
+proc-output $server
+echo "It ended with $(proc-exit $server)"
+</code></pre>
+<pre><code class="language-text:Output">started
+Ada
+It ended with 0
+</code></pre>
+<pre><code class="language-proxsh">let sleeper = (start --passthru proxsh -c "sleep 30")
+proc-exited $sleeper
+kill $sleeper
+wait-pid $sleeper
+proc-exited $sleeper
+</code></pre>
+<pre><code class="language-text:Output">false
+true
+</code></pre>
+<table><thead><tr><th style="text-align: left">Option</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>--wait</code></td><td style="text-align: left">Waits for the program to end.</td></tr>
+<tr><td style="text-align: left"><code>--dir folder</code></td><td style="text-align: left">Starts it in a folder.</td></tr>
+<tr><td style="text-align: left"><code>--capture</code></td><td style="text-align: left">Keeps its output for <code>proc-output</code>.</td></tr>
+<tr><td style="text-align: left"><code>--out file</code>, <code>--err file</code></td><td style="text-align: left">Writes its output or errors to a file.</td></tr>
+<tr><td style="text-align: left"><code>--passthru</code></td><td style="text-align: left">Gives you the process.</td></tr>
+</tbody></table>
+<p>Given a web address or a document, <code>start</code> opens it in your browser or the app for it: <code>start https://www.stoicdreams.com</code>.</p>
+
+<h2>Run work side by side</h2>
+
+<p><code>job start</code> runs a script in the background. Give it the script as text, and the values it needs with <code>--using</code>:</p>
+<pre><code class="language-proxsh">let jobs = (["web", "api", "docs"] | each {
+    let name = $it
+    job start --using {name: $name} 'sleep 1; "built $name"'
+})
+let began = (date)
+job receive --wait $jobs
+let took = (date) - $began
+$took.TotalSeconds &lt; 2
+</code></pre>
+<pre><code class="language-text:Output">built web
+built api
+built docs
+true
+</code></pre>
+<p>Three jobs of a second each finish in about a second.</p>
+<table><thead><tr><th style="text-align: left">Command</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>job get</code></td><td style="text-align: left">The jobs, with their <code>State</code>.</td></tr>
+<tr><td style="text-align: left"><code>job wait $jobs</code></td><td style="text-align: left">Waits for them. <code>--timeout 10</code> gives up after ten seconds.</td></tr>
+<tr><td style="text-align: left"><code>job receive $jobs</code></td><td style="text-align: left">Gives their output. With <code>--wait</code>, waits first.</td></tr>
+<tr><td style="text-align: left"><code>job stop $jobs</code></td><td style="text-align: left">Stops them.</td></tr>
+<tr><td style="text-align: left"><code>job remove $jobs</code></td><td style="text-align: left">Removes ones that have ended.</td></tr>
+</tbody></table>
+
+<h2>Find and stop processes</h2>
+
+<pre><code class="language-proxsh">ps --id $pid | each { $it.ProcessName }
+ps --name "proxsh*" | count | each { $it &gt; 0 }
+</code></pre>
+<pre><code class="language-text:Output">proxsh
+true
+</code></pre>
+<p><code>ps</code> gives each process's <code>Id</code>, <code>ProcessName</code>, <code>Path</code>, <code>CommandLine</code>, and <code>Parent</code>. Stop one with <code>kill 1234</code>, or pipe in what <code>ps</code> found:</p>
+<pre><code class="language-proxsh">ps --name "node" | kill
+</code></pre>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Stoic Dreams Website Logo" text="Stoic" text2="Dreams" style="--color-title:#2430d4"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Proxy Terminal: Programs and Jobs</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Run, capture, and run at once</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<app-account></app-account>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2010" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-quote theme="success" cite="Erik Gassler">
+				If you find Stoic Dreams tools useful, please consider supporting the project via [GitHub Sponsors](https://github.com/sponsors/StoicDreams). Every contribution helps me build more utilities for the community.
+			</webui-quote>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Stoic Dreams</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/sponsors" icon="heart|fill|shade:tri">Sponsors</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

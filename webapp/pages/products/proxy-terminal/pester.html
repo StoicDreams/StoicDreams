@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-TXEVMBNVM5"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-TXEVMBNVM5');
+		}
+	</script>
+	<title>Proxy Terminal: Pester Tests: Run *.Tests.ps1 files without PowerShell</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+
+	<link href="Logo.svg?v=f97ffdf0c6" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=07b020f095">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/nunito.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=75ee400982" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#141c3d" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Run Pester tests with Proxy Terminal: run one file or a folder, fail a build when a test fails, and see which Pester features work.">
+
+	<meta property="og:image" content="https://www.stoicdreams.com/img/stoic-dreams-share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Stoic Dreams: Software development tools, services, and best practices">
+	<meta property="og:title" content="Proxy Terminal: Pester Tests: Run *.Tests.ps1 files without PowerShell">
+	<meta property="og:url" content="https://www.stoicdreams.com/products/proxy-terminal/pester">
+	<meta property="og:description" content="Run Pester tests with Proxy Terminal: run one file or a folder, fail a build when a test fails, and see which Pester features work.">
+
+	<meta name="twitter:title" content="Proxy Terminal: Pester Tests: Run *.Tests.ps1 files without PowerShell">
+	<meta name="twitter:url" content="https://www.stoicdreams.com/products/proxy-terminal/pester">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Run Pester tests with Proxy Terminal: run one file or a folder, fail a build when a test fails, and see which Pester features work.">
+	<meta name="twitter:image" content="https://www.stoicdreams.com/img/stoic-dreams-share.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="canonical" href="https://www.stoicdreams.com/products/proxy-terminal/pester" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/account.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/account-sidebar.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alert.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/input-text.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/quote.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="6d8a84969a">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>Run a test file</h2>
+
+<p>Proxy Terminal has its own runner for PowerShell's Pester tests, so there is no module to install. Take a script and its tests:</p>
+<pre><code class="language-powershell:math.ps1">function Add-Numbers([int]$A, [int]$B) { $A + $B }
+</code></pre>
+<pre><code class="language-powershell:math.Tests.ps1">BeforeAll { . $PSScriptRoot/math.ps1 }
+
+Describe 'Add-Numbers' {
+    It 'adds &lt;a&gt; and &lt;b&gt;' -ForEach @(
+        @{ a = 1; b = 2; sum = 3 }
+        @{ a = 5; b = 5; sum = 10 }
+    ) {
+        Add-Numbers $a $b | Should -Be $sum
+    }
+}
+</code></pre>
+<p>Run the test file itself:</p>
+<pre><code class="language-bash">proxsh math.Tests.ps1 | grep Passed
+</code></pre>
+<pre><code class="language-text:Output">Tests Passed: 2, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
+</code></pre>
+
+<h2>Run a folder of tests</h2>
+
+<p>This runs every <code>*.Tests.ps1</code> below the folder and lists each test:</p>
+<pre><code class="language-bash">proxsh -Command "Invoke-Pester -Path . -Output Detailed"
+</code></pre>
+<pre><code class="language-text">Describing Add-Numbers
+  [+] adds 1 and 2 2ms
+  [+] adds 5 and 5 1ms
+Tests Passed: 2, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
+</code></pre>
+
+<h2>Fail a build when a test fails</h2>
+
+<p>Set <code>Run.Exit</code>, as you would with PowerShell, so a failed test gives a failing exit code:</p>
+<pre><code class="language-powershell:broken.Tests.ps1">Describe 'Arithmetic' {
+    It 'is broken on purpose' { 1 + 1 | Should -Be 3 }
+}
+</code></pre>
+<pre><code class="language-powershell:test.ps1">$config = New-PesterConfiguration
+$config.Run.Path = '.'
+$config.Run.Exit = $true
+Invoke-Pester -Configuration $config
+</code></pre>
+<pre><code class="language-bash">proxsh test.ps1 | grep -E "Expected|Passed"
+echo "The exit code was ${PIPESTATUS[0]}"
+</code></pre>
+<pre><code class="language-text:Output"> Expected 3, but got 2.
+Tests Passed: 0, Failed: 1, Skipped: 0, Inconclusive: 0, NotRun: 0
+The exit code was 1
+</code></pre>
+
+<h2>Replace a command with a mock</h2>
+
+<p>Mock a function of your script's, or a program, and check how it was called:</p>
+<pre><code class="language-powershell:deploy.ps1">function Send-Build([string]$Target) { git push $Target main }
+</code></pre>
+<pre><code class="language-powershell:deploy.Tests.ps1">BeforeAll { . $PSScriptRoot/deploy.ps1 }
+
+Describe 'Send-Build' {
+    It 'pushes to the target once' {
+        Mock git { }
+        Send-Build -Target staging
+        Should -Invoke git -Times 1 -Exactly -ParameterFilter { $args[1] -eq 'staging' }
+    }
+}
+</code></pre>
+<pre><code class="language-bash">proxsh deploy.Tests.ps1 | grep Passed
+</code></pre>
+<pre><code class="language-text:Output">Tests Passed: 1, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
+</code></pre>
+
+<h2>What works</h2>
+
+<table><thead><tr><th style="text-align: left">Part</th><th style="text-align: left">What the runner has</th></tr></thead><tbody>
+<tr><td style="text-align: left">Blocks</td><td style="text-align: left"><code>Describe</code>, <code>Context</code>, <code>It</code>, <code>BeforeAll</code>, <code>AfterAll</code>, <code>BeforeEach</code>, <code>AfterEach</code>, <code>BeforeDiscovery</code>, <code>-ForEach</code>, <code>-TestCases</code>, <code>-Skip</code>, and <code>$TestDrive</code>.</td></tr>
+<tr><td style="text-align: left"><code>Should</code></td><td style="text-align: left"><code>-Be</code>, <code>-BeExactly</code>, <code>-Match</code>, <code>-MatchExactly</code>, <code>-BeLike</code>, <code>-BeLikeExactly</code>, <code>-BeTrue</code>, <code>-BeFalse</code>, <code>-BeNullOrEmpty</code>, <code>-BeGreaterThan</code>, <code>-BeGreaterOrEqual</code>, <code>-BeLessThan</code>, <code>-BeLessOrEqual</code>, <code>-BeIn</code>, <code>-BeOfType</code>, <code>-Contain</code>, <code>-HaveCount</code>, <code>-Exist</code>, <code>-Throw</code>, and <code>-Invoke</code>, with <code>-Not</code> and <code>-Because</code>.</td></tr>
+<tr><td style="text-align: left"><code>Mock</code></td><td style="text-align: left">Functions and programs, with <code>-ParameterFilter</code>.</td></tr>
+<tr><td style="text-align: left">Settings</td><td style="text-align: left"><code>Run.Path</code>, <code>Run.ExcludePath</code>, <code>Run.PassThru</code>, <code>Run.SkipRun</code>, <code>Run.Exit</code>, <code>Run.Throw</code>, <code>Filter.FullName</code>, <code>Filter.Line</code>, and <code>Output.Verbosity</code>.</td></tr>
+</tbody></table>
+
+<h2>What doesn't</h2>
+
+<ul>
+<li>Mocks of cmdlets that Proxy Terminal runs as its own commands, such as <code>Get-Item</code> and <code>Start-Process</code>.</li>
+<li><code>Mock -ModuleName</code>, <code>InModuleScope</code>, <code>Set-ItResult</code>, tags, code coverage, and test result files.</li>
+</ul>
+<p>When PowerShell and its Pester are installed, a test file that uses these runs there instead, and its results join the rest. Without PowerShell, that file fails and says why, and the other files still run.</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Stoic Dreams Website Logo" text="Stoic" text2="Dreams" style="--color-title:#2430d4"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Proxy Terminal: Pester Tests</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">Run *.Tests.ps1 files without PowerShell</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<app-account></app-account>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2010" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-quote theme="success" cite="Erik Gassler">
+				If you find Stoic Dreams tools useful, please consider supporting the project via [GitHub Sponsors](https://github.com/sponsors/StoicDreams). Every contribution helps me build more utilities for the community.
+			</webui-quote>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Stoic Dreams</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/sponsors" icon="heart|fill|shade:tri">Sponsors</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+	<!-- Google tag (gtag.js) -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-TXEVMBNVM5"></script>
+	<script>
+		// Pages opened on this machine or another device on the home network load Web UI from the local MyFiCDN server and skip analytics.
+		window.webuiLocal = /^(localhost|127\.0\.0\.1|\[::1\]|10(\.\d+){3}|192\.168(\.\d+){2}|172\.(1[6-9]|2\d|3[01])(\.\d+){2}|[\w-]+\.local)$/.test(location.hostname);
+		if (!webuiLocal) {
+			window.dataLayer = window.dataLayer || [];
+			function gtag() { dataLayer.push(arguments); }
+			gtag('js', new Date());
+			gtag('config', 'G-TXEVMBNVM5');
+		}
+	</script>
+	<title>Proxy Terminal: Files and Folders: List, read, write, and copy</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="robots" content="index, follow">
+	<base href="/" />
+	<script type="text/javascript">
+		navigator.serviceWorker?.register('service-worker.min.js');
+	</script>
+
+	<link rel="dns-prefetch" href="https://cdn.myfi.ws" />
+	<link rel="dns-prefetch" href="https://api.myfi.ws" />
+	<link rel="preconnect" href="https://cdn.myfi.ws">
+	<link rel="preconnect" href="https://api.myfi.ws">
+
+
+	<link href="Logo.svg?v=f97ffdf0c6" rel="icon" type="image/svg+xml" sizes="any" />
+	<link rel="manifest" href="app.webmanifest?v=07b020f095">
+
+	<script>
+		// Web UI loads from the local MyFiCDN server (MyFiCDN/PowerShell/RunLocal.ps1) when the site runs locally (through /webui-cdn/ on
+		// another device, which RunLocal.ps1 -Network passes on to it),
+		// so framework changes show before they are published, and from cdn.myfi.ws everywhere else.
+		window.webuiCdn = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ? 'http://localhost:3180/' : webuiLocal ? '/webui-cdn/' : 'https://cdn.myfi.ws/';
+		document.write('<link href="' + webuiCdn + 'css/webui.min.css" rel="stylesheet" />');
+		document.write('<link href="' + webuiCdn + 'fonts/nunito.min.css" rel="stylesheet" />');
+	</script>
+	<link href="css/app.min.css?v=75ee400982" rel="stylesheet" />
+	<script>document.write('<script src="' + webuiCdn + 'webui/loader.min.js"></' + 'script>');</script>
+
+	<!-- Prerendered pages from webapp_post_build prerender. Release builds copy them to the site root. -->
+
+	<!--Web Worker-->
+	<script type="module" src="main.js?v=cea15cbf4f"></script>
+	<!--End Web Worker-->
+
+	<meta name="theme-color" content="#141c3d" />
+
+	<meta name="author" content="Erik Gassler">
+	<meta name="description" content="Work with files in Proxy Terminal: list and filter folders, read and write files, copy, move, delete, search, zip, and build paths.">
+
+	<meta property="og:image" content="https://www.stoicdreams.com/img/stoic-dreams-share.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Stoic Dreams: Software development tools, services, and best practices">
+	<meta property="og:title" content="Proxy Terminal: Files and Folders: List, read, write, and copy">
+	<meta property="og:url" content="https://www.stoicdreams.com/products/proxy-terminal/files">
+	<meta property="og:description" content="Work with files in Proxy Terminal: list and filter folders, read and write files, copy, move, delete, search, zip, and build paths.">
+
+	<meta name="twitter:title" content="Proxy Terminal: Files and Folders: List, read, write, and copy">
+	<meta name="twitter:url" content="https://www.stoicdreams.com/products/proxy-terminal/files">
+	<meta name="twitter:site" content="@stoicdreamsllc">
+	<meta name="twitter:description" content="Work with files in Proxy Terminal: list and filter folders, read and write files, copy, move, delete, search, zip, and build paths.">
+	<meta name="twitter:image" content="https://www.stoicdreams.com/img/stoic-dreams-share.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="canonical" href="https://www.stoicdreams.com/products/proxy-terminal/files" />
+	<link rel="modulepreload" href="https://cdn.myfi.ws/js/mdparse.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/account.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="/wc/account-sidebar.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alert.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/alerts.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/app-config.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/button.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/content.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/data.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/drawer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/feedback.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/flex.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/icon.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/input-text.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/link.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/nav.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/newsletter.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/next-page.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-footer.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/page-segment.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/quote.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/site-search.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-dreams-logo.min.js" crossorigin="anonymous" />
+	<link rel="preload" as="script" href="https://cdn.myfi.ws/webui/stoic-social-links.min.js" crossorigin="anonymous" />
+	<meta name="webui-prerender" content="1da1f7fe97">
+</head>
+
+<body>
+	<webui-app-config src="appConfig.json"></webui-app-config>
+	<webui-app data-removeclass=".nav|open;.shared|open">
+		<div data-prerendered>
+<h2>List files</h2>
+
+<p><code>ls</code> outputs files you can filter and sort by their fields:</p>
+<pre><code class="language-proxsh">ls
+</code></pre>
+<pre><code class="language-text:Output">Cargo.toml
+config.json
+docs
+logs
+people.csv
+src
+</code></pre>
+<pre><code class="language-proxsh">ls -R --files | where { $it.size &gt; 40 } | sort --by size -r | each { "$($it.size) $($it.name)" }
+</code></pre>
+<pre><code class="language-text:Output">62 config.json
+54 logs/app.log
+49 people.csv
+</code></pre>
+<table><thead><tr><th style="text-align: left">Flag</th><th style="text-align: left">What it lists</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>-a</code></td><td style="text-align: left">Hidden files too. <code>--hidden</code> lists only those.</td></tr>
+<tr><td style="text-align: left"><code>-l</code></td><td style="text-align: left">Size and time beside each name.</td></tr>
+<tr><td style="text-align: left"><code>-R</code></td><td style="text-align: left">Every folder below as well. <code>--depth 2</code> stops after two.</td></tr>
+<tr><td style="text-align: left"><code>--files</code>, <code>--dirs</code></td><td style="text-align: left">Only files, or only folders.</td></tr>
+<tr><td style="text-align: left"><code>--filter *.rs</code></td><td style="text-align: left">Only names that match the pattern.</td></tr>
+</tbody></table>
+
+<h2>What a file knows</h2>
+
+<table><thead><tr><th style="text-align: left">Field</th><th style="text-align: left">Example</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>.name</code></td><td style="text-align: left"><code>main.rs</code>. With <code>ls -R</code>, the path from the folder listed: <code>src/main.rs</code>.</td></tr>
+<tr><td style="text-align: left"><code>.path</code></td><td style="text-align: left"><code>/home/ada/app/src/main.rs</code></td></tr>
+<tr><td style="text-align: left"><code>.dir</code></td><td style="text-align: left"><code>/home/ada/app/src</code></td></tr>
+<tr><td style="text-align: left"><code>.stem</code>, <code>.ext</code></td><td style="text-align: left"><code>main</code>, <code>.rs</code></td></tr>
+<tr><td style="text-align: left"><code>.size</code></td><td style="text-align: left">The size in bytes.</td></tr>
+<tr><td style="text-align: left"><code>.modified</code></td><td style="text-align: left">When it last changed, as a date.</td></tr>
+<tr><td style="text-align: left"><code>.kind</code></td><td style="text-align: left"><code>file</code> or <code>dir</code>.</td></tr>
+<tr><td style="text-align: left"><code>.is_file</code>, <code>.is_dir</code></td><td style="text-align: left"><code>true</code> or <code>false</code>.</td></tr>
+</tbody></table>
+<p><code>stat</code> gives one file:</p>
+<pre><code class="language-proxsh">let file = (stat src/main.rs)
+"$($file.stem) is a $($file.kind) of $($file.size) bytes"
+$file.modified &gt; (date-add --days -1)
+</code></pre>
+<pre><code class="language-text:Output">main is a file of 13 bytes
+true
+</code></pre>
+
+<h2>Match names with patterns</h2>
+
+<p>In a word without quotes, <code>*</code>, <code>?</code>, and <code>[...]</code> match files in the folder. To match in folders below as well, use <code>--filter</code>:</p>
+<pre><code class="language-proxsh">echo *.json
+ls -R --filter *.rs
+</code></pre>
+<pre><code class="language-text:Output">config.json
+src/lib.rs
+src/main.rs
+</code></pre>
+<p>A pattern inside a variable or quotes is only text, so <code>rm "$name"</code> can never delete more than the file you named.</p>
+
+<h2>Read files</h2>
+
+<pre><code class="language-proxsh">cat docs/guide.md
+cat --lines logs/app.log | where { $it =~ "^ERROR" }
+cat --head 1 people.csv
+cat --tail 1 logs/app.log
+</code></pre>
+<pre><code class="language-text:Output"># Guide
+Hello
+ERROR disk full
+name,team,hours
+error timeout
+</code></pre>
+<p><code>cat</code> gives the whole text as one value, and <code>cat --lines</code> gives a list of its lines.</p>
+
+<h2>Write files</h2>
+
+<pre><code class="language-proxsh">"first" | save notes.txt
+"second" | save -a notes.txt
+save names.txt (["Ada", "Lin"])
+cat notes.txt names.txt
+</code></pre>
+<pre><code class="language-text:Output">first
+second
+Ada
+Lin
+</code></pre>
+<p><code>-a</code> adds to the file, <code>-n</code> leaves off the last line end, and <code>-p</code> makes the folders above it. <code>tee</code> writes a copy while passing the values on:</p>
+<pre><code class="language-proxsh">1..3 | tee numbers.txt | sum
+cat numbers.txt
+</code></pre>
+<pre><code class="language-text:Output">6
+1
+2
+3
+</code></pre>
+
+<h2>Copy, move, and delete</h2>
+
+<pre><code class="language-proxsh">cp -r src backup
+mv backup old-src
+ls old-src | get name
+mkdir -p build/output
+touch build/output/log.txt
+exists build/output/log.txt
+rm -r old-src build
+exists build
+</code></pre>
+<pre><code class="language-text:Output">lib.rs
+main.rs
+true
+false
+</code></pre>
+<table><thead><tr><th style="text-align: left">Flag</th><th style="text-align: left">What it does</th></tr></thead><tbody>
+<tr><td style="text-align: left"><code>cp -r</code>, <code>rm -r</code></td><td style="text-align: left">Includes folders and what's in them.</td></tr>
+<tr><td style="text-align: left"><code>cp -n</code>, <code>mv -n</code></td><td style="text-align: left">Fails instead of replacing a file that's there.</td></tr>
+<tr><td style="text-align: left"><code>rm -f</code></td><td style="text-align: left">Says nothing about files that aren't there.</td></tr>
+<tr><td style="text-align: left"><code>mkdir -p</code></td><td style="text-align: left">Is fine with a folder that's already there.</td></tr>
+</tbody></table>
+<p>Deleted files don't go to the recycle bin.</p>
+
+<h2>Check what exists</h2>
+
+<pre><code class="language-proxsh">exists Cargo.toml src
+exists --file src
+exists --dir src
+if exists --file config.json { "found the settings" }
+</code></pre>
+<pre><code class="language-text:Output">true
+false
+true
+found the settings
+</code></pre>
+
+<h2>Move between folders</h2>
+
+<pre><code class="language-proxsh">cd src
+pwd
+cd -
+pushd docs
+basename (pwd)
+popd
+basename (pwd)
+</code></pre>
+<pre><code class="language-text:Output">/home/ada/app/src
+docs
+app
+</code></pre>
+<p><code>cd</code> alone goes home and <code>cd -</code> goes back. <code>pushd</code> remembers the folder you're in, and <code>popd</code> returns to it.</p>
+
+<h2>Build and split paths</h2>
+
+<p>These use the right separator on each computer:</p>
+<pre><code class="language-proxsh">join-path src bin tool.rs
+basename src/main.rs
+basename --stem src/main.rs
+basename --ext src/main.rs
+dirname src/main.rs
+realpath src
+relative-path src docs
+</code></pre>
+<pre><code class="language-text:Output">src/bin/tool.rs
+main.rs
+main
+.rs
+src
+/home/ada/app/src
+../docs
+</code></pre>
+<p><code>realpath</code> fails for a path that isn't there. <code>full-path</code> doesn't check. <code>special-folder Desktop</code> gives folders such as the desktop and documents.</p>
+
+<h2>Search inside files</h2>
+
+<p><code>match-lines</code> finds the lines that match, ignoring capitals unless you add <code>-c</code>:</p>
+<pre><code class="language-proxsh">match-lines "error" --path logs/app.log | each { "line $($it.LineNumber): $($it.Line)" }
+</code></pre>
+<pre><code class="language-text:Output">line 2: ERROR disk full
+line 4: error timeout
+</code></pre>
+<p>To search a whole project, go through its files:</p>
+<pre><code class="language-proxsh">for file in (ls -R --files --filter *.rs) {
+    for hit in (match-lines "pub fn" --path $file.path) { "$($file.name):$($hit.LineNumber): $($hit.Line)" }
+}
+</code></pre>
+<pre><code class="language-text:Output">src/lib.rs:1: pub fn a() {}
+src/lib.rs:2: pub fn b() {}
+</code></pre>
+
+<h2>Zip and unzip</h2>
+
+<pre><code class="language-proxsh">zip release.zip src docs
+unzip release.zip restored
+ls -R restored --files | each { $it.name }
+</code></pre>
+<pre><code class="language-text:Output">docs/api.md
+docs/guide.md
+src/lib.rs
+src/main.rs
+</code></pre>
+<p><code>zip --update</code> adds to an archive, and <code>--force</code> replaces one.</p>
+
+<h2>Temporary files and links</h2>
+
+<pre><code class="language-proxsh">let work = (tempdir --new build)
+"draft" | save (join-path $work draft.txt)
+ls $work | get name
+rm -r $work
+exists $work
+link src/main.rs main-link.rs | ignore
+cat main-link.rs
+</code></pre>
+<pre><code class="language-text:Output">draft.txt
+false
+fn main() {}
+</code></pre>
+<p><code>tempfile --ext .json</code> makes an empty temporary file. <code>link --hard</code> makes a hard link rather than a symbolic one. Windows may need Developer Mode or an administrator for symbolic links.</p>
+		</div>
+		<webui-drawer slot="left" class="nav elevation-20" docked="true" data-state="slot|docked" data-moveable data-dockable>
+			<webui-flex justify="center" slot="header">
+				<webui-stoic-dreams-logo title="Stoic Dreams Website Logo" text="Stoic" text2="Dreams" style="--color-title:#2430d4"></webui-stoic-dreams-logo>
+			</webui-flex>
+			<webui-nav routes="/nav.json" data-subscribe="app-nav-routes:setNavRoutes"></webui-nav>
+		</webui-drawer>
+		<webui-drawer slot="right" class="shared elevation-20" data-stopclick data-moveable data-state="slot">
+		</webui-drawer>
+		<header slot="header">
+			<button aria-label="open navigation menu" data-toggleclass=".nav|open" class="elevation-10 pa-1 mx-1">
+				<webui-icon icon="hamburger"></webui-icon>
+			</button>
+			<h1 data-subscribe="page-title:innerHTML">Proxy Terminal: Files and Folders</h1>
+			<h2 data-subscribe="page-subtitle:innerHTML">List, read, write, and copy</h2>
+			<webui-flex grow></webui-flex>
+			<webui-feedback title="Provide us your feedback" data-post="https://api.myfi.ws/feedback/new" data-json-name="message">
+				<p>You can also come <a href="https://discord.gg/5X4YSDFdHD">chat with us on the Stoic Dreams discord server.</a></p>
+			</webui-feedback>
+			<webui-alerts title="View your notifications" data-title="My Alerts" data-toggleclass=".shared|open"></webui-alerts>
+			<app-account></app-account>
+			<webui-site-search></webui-site-search>
+		</header>
+		<noscript>Javascript is required to view this site</noscript>
+		<webui-page-footer copyright="2010" company="Stoic Dreams">
+			<webui-next-page theme="tertiary" data-subscribe="page-next-page"></webui-next-page>
+			<webui-newsletter key="703a9b5e-0a14-4ed7-9618-ce96ca4e3e21"></webui-newsletter>
+			<webui-quote theme="success" cite="Erik Gassler">
+				If you find Stoic Dreams tools useful, please consider supporting the project via [GitHub Sponsors](https://github.com/sponsors/StoicDreams). Every contribution helps me build more utilities for the community.
+			</webui-quote>
+			<webui-flex class="my-3" justify="center" wrap>
+				<webui-link href="/about" icon="circle_exclamation|backing|bordered">About Stoic Dreams</webui-link>
+				<webui-link href="/contact" icon="messages|fill|shade:tri">Contact Stoic Dreams</webui-link>
+				<webui-link href="/sponsors" icon="heart|fill|shade:tri">Sponsors</webui-link>
+				<webui-link href="/privacy" icon="shield_exclamation|backing|bordered">Privacy</webui-link>
+				<webui-link href="/terms" icon="handshake|fill|shade:tri">Terms & Conditions</webui-link>
+			</webui-flex>
+			<webui-stoic-social-links class="mb-2"></webui-stoic-social-links>
+		</webui-page-footer>
+	</webui-app>
+</body>
+
+</html>

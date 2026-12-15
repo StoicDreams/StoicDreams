@@ -138,7 +138,7 @@ Run the commands you use on each server over SSH in a click, follow and search y
 
 <webui-flex gap="var(--padding)" wrap>
 <webui-link href="https://www.taskproxy.com/tutorials/servers" icon="server">Servers tutorial</webui-link>
-<webui-link href="https://www.taskproxy.com/tutorials/logs" icon="file_magnifying-glass">Logs tutorial</webui-link>
+<webui-link href="https://www.taskproxy.com/tutorials/logs" icon="file_magnifying-glass|bordered">Logs tutorial</webui-link>
 <webui-link href="https://www.taskproxy.com/tutorials/databases" icon="database">Databases tutorial</webui-link>
 </webui-flex>
 

@@ -1,55 +1,125 @@
-<webui-data data-page-title="Proxy Terminal: Getting Started" data-page-subtitle="Install it with Cargo" data-page-description="Get started with Proxy Terminal: what you need, how to install it from crates.io with Cargo, and how it works beside Task Proxy."></webui-data>
-<webui-data data-page-next-page='{"name":"Proxy Terminal: PowerShell Scripts","href":"/products/proxy-terminal/powershell"}'></webui-data>
-
-## What you need
-
-<webui-page-segment elevation="10">
-
-- A computer running Windows, macOS, or Linux.
-- [Rust](https://www.rust-lang.org/tools/install), which gives you `cargo`, the tool that installs Proxy Terminal.
-- Nothing else: Proxy Terminal doesn't need Task Proxy or any other app.
-
-</webui-page-segment>
+<webui-data data-page-title="Proxy Terminal: Getting Started" data-page-subtitle="Install it and run your first script" data-page-description="Install Proxy Terminal with Cargo on Windows, macOS, or Linux, try a command, write your first .proxsh script, and run it."></webui-data>
+<webui-data data-page-next-page='{"name":"Proxy Terminal: The Prompt","href":"/products/proxy-terminal/prompt"}'></webui-data>
 
 ## Install Proxy Terminal
 
 <webui-page-segment elevation="10">
 
-Proxy Terminal is published on [crates.io](https://crates.io/crates/proxsh) as `proxsh`. Install it with Cargo:
+Proxy Terminal is published on [crates.io](https://crates.io/crates/proxsh) as `proxsh`. You need [Rust](https://www.rust-lang.org/tools/install), which gives you `cargo`, on Windows, macOS, or Linux. Then:
 
 ```bash
 cargo install proxsh
 ```
 
-This installs the `proxsh` command, which runs `.proxsh` files:
+Check that it works:
 
 ```bash
-proxsh your-file.proxsh
+proxsh --version
 ```
 
 To update it later, run `cargo install proxsh` again.
 
-`proxsh` can also run PowerShell scripts without PowerShell installed, by translating them:
-
-```bash
-proxsh your-script.ps1
-```
-
-This isn't a one-to-one match for PowerShell: some PowerShell isn't translated, and some behaves differently. See [PowerShell Scripts](/products/proxy-terminal/powershell) for what changes before you rely on it.
-
-<webui-flex justify="center" gap="var(--padding)" wrap>
-<webui-button theme="primary" start-icon="cube" href="https://crates.io/crates/proxsh">Proxy Terminal on crates.io</webui-button>
-<webui-button theme="shade" start-icon="github" href="https://github.com/StoicDreams/Terminal">Proxy Terminal on GitHub</webui-button>
-</webui-flex>
+The commands for files, text, JSON, and processes are all built in, so there are no other tools to install. Two commands use `curl`, which Windows, macOS, and most Linux systems already have: `fetch` for web requests and `mail` for email.
 
 </webui-page-segment>
 
-## Proxy Terminal and Task Proxy
+## Try one command
 
 <webui-page-segment elevation="10">
 
-Task Proxy already has terminals of its own, where it runs your project's scripts. Proxy Terminal takes those terminals and makes them an app of their own, for when you want a terminal without the rest of Task Proxy.
+`proxsh -c` runs one line. This lists the files in a folder, largest first:
 
-<webui-link href="https://www.taskproxy.com/tutorials/run-scripts" icon="terminal">Run scripts in Task Proxy's terminals</webui-link>
+```bash
+proxsh -c 'ls --files | sort --by size -r | each { "$($it.name): $($it.size) bytes" }'
+```
+
+```text:Output
+config.json: 62 bytes
+people.csv: 49 bytes
+Cargo.toml: 23 bytes
+```
+
+`ls` hands over files, not lines of text, so `sort` can read each one's `size` and nothing has to be cut out of columns.
+
+</webui-page-segment>
+
+## Write a script
+
+<webui-page-segment elevation="10">
+
+Save this as `hello.proxsh`:
+
+```proxsh:hello.proxsh
+params(name = "world", --loud)
+
+let greeting = "Hello, $name!"
+if $loud {
+    upper $greeting
+} else {
+    $greeting
+}
+```
+
+Run it, with or without its arguments:
+
+```bash
+proxsh hello.proxsh
+proxsh hello.proxsh Ada --loud
+```
+
+```text:Output
+Hello, world!
+HELLO, ADA!
+```
+
+The `params` line names the script's arguments and their defaults. A line that is only a value, such as `$greeting`, is output.
+
+</webui-page-segment>
+
+## Open the prompt
+
+<webui-page-segment elevation="10">
+
+Run `proxsh` by itself for an interactive prompt, with history and Tab completion:
+
+```text
+~/app > ls --dirs
+docs
+logs
+src
+~/app > exit
+```
+
+See [The Prompt](/products/proxy-terminal/prompt) for its keys and history.
+
+</webui-page-segment>
+
+## Ways to run proxsh
+
+<webui-page-segment elevation="10">
+
+| Command | What it does |
+|:---|:---|
+| `proxsh` | Opens the prompt. When input is piped in, runs that input as a script. |
+| `proxsh build.proxsh a b` | Runs a script with its arguments. |
+| `proxsh -c 'echo $1' hi` | Runs one line, with any arguments after it. |
+| `proxsh build.ps1 -Fast` | Runs a PowerShell script, translated as it starts. |
+| `proxsh translate build.ps1` | Writes the PowerShell script in Proxy Terminal's language, without running it. |
+| `proxsh -NoProfile -File build.ps1` | Takes PowerShell's own arguments, for tools that call `pwsh`. |
+| `proxsh -Command 'Get-Date'` | Runs a line of PowerShell. |
+| `proxsh --help` | Shows these. |
+
+Set the `NO_COLOR` environment variable to leave the colors out of error messages, such as when you save them to a file.
+
+</webui-page-segment>
+
+## Where to go next
+
+<webui-page-segment elevation="10">
+
+- [Language](/products/proxy-terminal/language): variables, conditions, loops, and functions.
+- [Recipes](/products/proxy-terminal/recipes): whole scripts to copy and change.
+- [PowerShell Scripts](/products/proxy-terminal/powershell): run the `.ps1` files you already have.
+- [Command Reference](/products/proxy-terminal/commands): every built-in command.
 
 </webui-page-segment>

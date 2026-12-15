@@ -23,9 +23,9 @@
     {
         "name": "Proxy Terminal",
         "avatar": "/Logo.svg",
-        "image": "https://www.taskproxy.com/video/loops/terminal-output.webp",
+        "image": "/img/screenshots/pages/products/proxy-terminal.png",
         "link": "/products/proxy-terminal",
-        "body": "A fast, native desktop terminal built in Rust, from the terminals in Task Proxy. Windows, Mac, and Linux."
+        "body": "A fast shell with its commands built in. One script for Windows, Mac, and Linux, and PowerShell scripts without PowerShell."
     },
     {
         "name": "Ap Tul",
