@@ -39,7 +39,7 @@
                 const items = response.ok ? await response.json() : [];
                 if (src !== t.src) return;
                 t._items = Array.isArray(items) ? items : [];
-            } catch (error) {
+            } catch {
                 t._items = [];
             }
             t.buildCards();
@@ -49,7 +49,7 @@
             const items = t._items || [];
             const fragment = document.createDocumentFragment();
             for (const item of items) {
-                if (!item || !item.name) continue;
+                if (!item?.name) continue;
                 const li = document.createElement('li');
                 const a = document.createElement('a');
                 a.className = 'card';

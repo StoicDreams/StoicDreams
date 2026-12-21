@@ -4,7 +4,7 @@
     // each one may see. Names come from other companies, so every value from the API is written as text, never as HTML.
     const formatDate = value => {
         const date = value ? new Date(value) : null;
-        return date && !isNaN(date) ? date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+        return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
     };
     const text = (tag, value, className) => {
         const el = document.createElement(tag);
@@ -29,7 +29,7 @@
             let resp;
             try {
                 resp = await webui.fetchApi('user/authorizations', null, 'get');
-            } catch (ex) {
+            } catch {
                 t.showMessage('Your sign-in authorizations could not be loaded. Please try again later.', true);
                 return;
             }
@@ -64,7 +64,7 @@
                 const section = document.createElement('section');
                 section.appendChild(text('h3', company.name));
                 const list = document.createElement('ul');
-                company.rows.forEach(row => list.appendChild(t.buildRow(row)));
+                company.rows.forEach(row => { list.appendChild(t.buildRow(row)); });
                 section.appendChild(list);
                 sections.appendChild(section);
             });
@@ -120,7 +120,7 @@
                             return true;
                         }
                         message = await resp.text();
-                    } catch (ex) { }
+                    } catch { }
                     button.removeAttribute('disabled');
                     webui.alert(webui.escapeHtml(message || `Sign-in for ${name} could not be revoked. Please try again later.`), 'warning');
                     return true;

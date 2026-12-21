@@ -200,7 +200,7 @@ test.describe('app-signin', () => {
         const request = '3160d8e4-e8dd-43c7-a397-43b17ef46cbc';
         const appUrl = `/signin?app=taskproxy&request=${request}`;
         const shown = { body: JSON.stringify({ app: 'Task Proxy', company: 'Stoic Dreams', name: 'Desk', code: 'M7A-JQF' }) };
-        const appRequest = (answers = {}) => (body, method) =>
+        const appRequest = (answers = {}) => (_body, method) =>
             method === 'GET' ? (answers.get ?? shown) : method === 'DELETE' ? (answers.delete ?? {}) : {};
         const button = (page, label) => form(page).locator('webui-button', { hasText: label });
 

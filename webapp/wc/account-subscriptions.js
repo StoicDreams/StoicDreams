@@ -5,7 +5,7 @@
     const kinds = { newsletter: 'Newsletter', service: 'Service' };
     const formatDate = value => {
         const date = value ? new Date(value) : null;
-        return date && !isNaN(date) ? date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+        return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
     };
     webui.define("app-account-subscriptions", {
         preload: 'toggle-icon',
@@ -24,7 +24,7 @@
             let resp;
             try {
                 resp = await webui.fetchApi('user/subscriptions', null, 'get');
-            } catch (ex) {
+            } catch {
                 t.showMessage('Your subscriptions could not be loaded. Please try again later.', true);
                 return;
             }
@@ -42,7 +42,7 @@
             }
             t.showMessage('');
             const items = document.createDocumentFragment();
-            rows.forEach(row => items.appendChild(t.buildRow(row)));
+            rows.forEach(row => { items.appendChild(t.buildRow(row)); });
             t._list.appendChild(items);
         },
         showMessage(text, isError) {
@@ -52,7 +52,6 @@
             t._message.toggleAttribute('error', !!isError);
         },
         buildRow(row) {
-            const t = this;
             const name = `${row.name || 'Subscription'}`;
             const item = document.createElement('li');
             const info = document.createElement('div');
@@ -92,7 +91,7 @@
                     } else {
                         message = await resp.text();
                     }
-                } catch (ex) {
+                } catch {
                     message = '';
                 }
                 if (active !== wanted) {

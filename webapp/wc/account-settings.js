@@ -32,7 +32,7 @@
             let cookieAge = webui.getData('session-autosignout') || 30;
             let latestUpdate = cookieAge;
             autoSignout.addEventListener('change', _ => {
-                let value = autoSignout.value;
+                const value = autoSignout.value;
                 latestUpdate = value;
                 if (value === cookieAge) return;
                 setTimeout(() => {

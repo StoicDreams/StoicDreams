@@ -1,7 +1,7 @@
 
 "use strict"
 {
-    let contentSignin = `
+    const contentSignin = `
 <form id="signinform">
 <webui-tabs theme="secondary" index="1" transition-timing="200" data-subscribe="session-signin-tab-index:setTab">
     <webui-button align="left" slot="tabs">Sign-In</webui-button>
@@ -16,11 +16,11 @@ ${webui.parseWebuiMarkdown("Not using a password manager? We recommend using [bi
 <webui-myfi-storage-consent></webui-myfi-storage-consent>
 </form>
 `;
-    let contentSignedIn = `
+    const contentSignedIn = `
 <webui-alert show severity="info">You are already signed in</webui-alert>
 <webui-input-range name="autosignout" data-subscribe="session-autosignout:setValue" data-trigger="session-autosignout" label="Inactivity Signout" title="Minutes of inactivity to auto-sign-out" min="5" step="5" max="2880"></webui-input-range>
 `;
-    let contentSignInDomain = `
+    const contentSignInDomain = `
 <form id="signindomain">
 <webui-content slot="content" src="/d/forms/signin-domain.md" theme="default"></webui-content>
 <webui-alert severity="danger"></webui-alert>
@@ -29,7 +29,7 @@ ${webui.parseWebuiMarkdown("Not using a password manager? We recommend using [bi
     // An installed app, such as Task Proxy, asking to be signed in. The app shows the same code, so the visitor can
     // check this is the sign-in they started. Any company can add an app on www.myfi.ws, so the company that publishes it
 // is named too. The names come from the API and are set as text.
-    let contentSignInApp = `
+    const contentSignInApp = `
 <h2>Approve a Sign-In</h2>
 <webui-page-segment elevation="10" class="app-signin-details" hidden>
 <p><strong class="app-signin-app"></strong>, from <strong class="app-signin-company"></strong>, on <strong class="app-signin-name"></strong> is asking to sign in to your account.</p>
@@ -42,10 +42,10 @@ ${webui.parseWebuiMarkdown("Not using a password manager? We recommend using [bi
 </webui-flex>
 <webui-alert severity="danger"></webui-alert>
 `;
-    let contentSignInAppSignedOut = `
+    const contentSignInAppSignedOut = `
 <webui-alert show severity="info">Sign in to approve the app that sent you here.</webui-alert>
 `;
-    let contentForgotPassword = `
+    const contentForgotPassword = `
 <p>Confirm your email for your account. If your email matches an active account sign-in email we will send you an email with a link to reset your password.</p>
 <webui-input-text theme="primary" name="email" label="Email" autofocus></webui-input-text>
 <webui-alert severity="danger"></webui-alert>
@@ -59,7 +59,8 @@ ${webui.parseWebuiMarkdown("Not using a password manager? We recommend using [bi
     // site is accepted, never another site's address, so a link can't use this page to send visitors elsewhere.
     function getReturnPath(domain) {
         const path = new URLSearchParams(location.search).get('return');
-        if (!path || path.length > 500 || !/^\/(?![\/\\])[^\s\\#\x00-\x1f\x7f]*$/.test(path)) return '/';
+        // biome-ignore lint/suspicious/noControlCharactersInRegex: control characters are refused on purpose.
+        if (!path || path.length > 500 || !/^\/(?![/\\])[^\s\\#\x00-\x1f\x7f]*$/.test(path)) return '/';
         try {
             const url = new URL(path, `https://${domain}`);
             return url.origin === `https://${domain}` ? url.pathname + url.search : '/';
@@ -81,7 +82,7 @@ ${webui.parseWebuiMarkdown("Not using a password manager? We recommend using [bi
         constructor() {
             const t = this;
             t.addEventListener('click', ev => {
-                let forgotPassword = webui.closest(ev.target, '[name="forgotpassword"]');
+                const forgotPassword = webui.closest(ev.target, '[name="forgotpassword"]');
                 if (!forgotPassword) return;
                 webui.dialog({
                     title: 'Reset Password',
@@ -91,16 +92,16 @@ ${webui.parseWebuiMarkdown("Not using a password manager? We recommend using [bi
                     cancel: 'Cancel',
                     onconfirm: async (data, content) => {
                         const jsonData = Object.fromEntries(data);
-                        let alert = content.querySelector('webui-alert');
+                        const alert = content.querySelector('webui-alert');
                         if (!jsonData.email) {
                             alert.setValue('Please enter your email used for your account login');
                             return false;
                         }
-                        let result = await webui.fetchApi('user/forgotpassword', jsonData);
+                        const result = await webui.fetchApi('user/forgotpassword', jsonData);
                         if (result.status === 200) {
                             return true;
                         }
-                        let message = await result.text();
+                        const message = await result.text();
                         alert.setValue(message || 'An unexpected error happened. Please wait a moment and try again.');
                         return false;
                     }
@@ -193,7 +194,7 @@ ${webui.parseWebuiMarkdown("Not using a password manager? We recommend using [bi
         render() {
             const t = this;
             t._renders = (t._renders || 0) + 1;
-            let domain = webui.getQueryData('domain');
+            const domain = webui.getQueryData('domain');
             const appRequest = getAppRequest();
             if (webui.isSignedIn && appRequest) {
                 t.renderAppSignin(appRequest);
@@ -201,15 +202,15 @@ ${webui.parseWebuiMarkdown("Not using a password manager? We recommend using [bi
                 if (isHostName(domain)) {
                     webui.setData('page-domain', domain.replace('.', '&#8203;.'));
                     t.innerHTML = contentSignInDomain;
-                    let form = t.querySelector('#signindomain');
-                    let alert = t.querySelector('webui-alert');
+                    const form = t.querySelector('#signindomain');
+                    const alert = t.querySelector('webui-alert');
                     form.addEventListener('submit', ev => {
                         ev.stopPropagation();
                         ev.preventDefault();
                         const data = {
                             'signin_domain': domain
                         };
-                        let resp = undefined;
+                        let resp;
                         webui.fetchApi('user/signin/domain', data)
                             .then(r => {
                                 resp = r;
@@ -250,8 +251,8 @@ ${webui.parseWebuiMarkdown("Not using a password manager? We recommend using [bi
                 }
             } else {
                 t.innerHTML = (appRequest ? contentSignInAppSignedOut : '') + contentSignin;
-                let form = t.querySelector('#signinform');
-                let alert = form.querySelector(':scope > webui-alert');
+                const form = t.querySelector('#signinform');
+                const alert = form.querySelector(':scope > webui-alert');
                 form.addEventListener('submit', ev => {
                     const isSignin = webui.getData('session-signin-tab-index') === 0;
                     ev.stopPropagation();
@@ -268,7 +269,7 @@ ${webui.parseWebuiMarkdown("Not using a password manager? We recommend using [bi
                             return;
                         }
                         delete jsonData['x-cookie-age'];
-                        let resp = undefined;
+                        let resp;
                         webui.fetchApi('user/signin', jsonData)
                             .then(r => {
                                 resp = r;
@@ -296,7 +297,7 @@ ${webui.parseWebuiMarkdown("Not using a password manager? We recommend using [bi
                                 alert.setValue(`Error: ${ex}`);
                             });
                     } else {
-                        let resp = undefined;
+                        let resp;
                         webui.fetchApi('user/create', jsonData)
                             .then(r => {
                                 resp = r;

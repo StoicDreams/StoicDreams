@@ -1,6 +1,6 @@
 "use strict"
 {
-    let content = `
+    const content = `
 <form id="confirmemail">
 <webui-input-text theme="primary" name="displayName" label="Display Name" autofocus></webui-input-text>
 <webui-input-text theme="primary" name="password" type="password" label="Password"></webui-input-text>
@@ -35,8 +35,8 @@
         setupComponent() {
             const t = this;
             t.innerHTML = content;
-            let form = t.querySelector('#confirmemail');
-            let alert = t.querySelector('webui-alert');
+            const form = t.querySelector('#confirmemail');
+            const alert = t.querySelector('webui-alert');
             form.addEventListener('submit', ev => {
                 ev.stopPropagation();
                 ev.preventDefault();
@@ -70,7 +70,7 @@
                     alert.setValue('Password and Confirm Password do not match');
                     return;
                 }
-                let resp = undefined;
+                let resp;
                 webui.fetchApi('user/confirm', jsonData)
                     .then(r => {
                         resp = r;

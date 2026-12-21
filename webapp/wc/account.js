@@ -42,8 +42,8 @@
         },
         render() {
             const t = this;
-            if (t._lastRender == webui.isSignedIn) return;
-            let isSignedIn = webui.isSignedIn;
+            if (t._lastRender === webui.isSignedIn) return;
+            const isSignedIn = webui.isSignedIn;
             t._lastRender = isSignedIn;
             if (isSignedIn) {
                 t._icon.setAttribute('icon', 'circle_person|fill|bordered|shade:tri|backing|rotate:0');

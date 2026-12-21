@@ -1,6 +1,6 @@
 "use strict"
 {
-    let contentChangePassword = `
+    const contentChangePassword = `
 <webui-input-text theme="secondary" name="old_password" type="password" label="Old Password" autofocus></webui-input-text>
 <webui-input-text theme="primary" name="new_password" type="password" label="New Password"></webui-input-text>
 <webui-input-text theme="primary" name="confirm_password" type="password" label="Confirm Password"></webui-input-text>
@@ -24,7 +24,7 @@
                     cancel: 'Cancel',
                     onconfirm: async (data, content) => {
                         const jsonData = Object.fromEntries(data);
-                        let alert = content.querySelector('webui-alert');
+                        const alert = content.querySelector('webui-alert');
                         if (!jsonData.old_password) {
                             alert.setValue('Please enter your old password');
                             return false;
@@ -41,12 +41,12 @@
                             alert.setValue('Confirm and New passwords do not match');
                             return false;
                         }
-                        let result = await webui.fetchApi('user/password', jsonData, 'PATCH');
+                        const result = await webui.fetchApi('user/password', jsonData, 'PATCH');
                         if (result.status === 200) {
                             webui.alert('Your password has been updated.', 'success');
                             return true;
                         }
-                        let message = await result.text();
+                        const message = await result.text();
                         alert.setValue(message || 'An unexpected error happened. Please wait a moment and try again.');
                         return false;
                     }
