@@ -1,14 +1,16 @@
 "use strict"
 {
-    // Every subscription on the account (newsletters today, paid services later), from any company or site.
+    // Every subscription on the account, from any company or site: newsletters, which are turned on and off here, and paid
+    // plans, each an app-account-service.
     // Names come from other companies, so every value from the API is written as text, never as HTML.
-    const kinds = { newsletter: 'Newsletter', service: 'Service' };
+    const kinds = { newsletter: 'Newsletter' };
+    const none = 'You have no subscriptions yet. When you sign up for a newsletter or paid plan on any site that uses Stoic Dreams accounts, it is listed here.';
     const formatDate = value => {
         const date = value ? new Date(value) : null;
         return date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '';
     };
     webui.define("app-account-subscriptions", {
-        preload: 'toggle-icon',
+        preload: 'toggle-icon app:account-service',
         constructor() {
             const t = this;
             t._message = t.template.querySelector('.message');
@@ -37,7 +39,7 @@
             try { rows = JSON.parse(text); } catch { }
             if (!Array.isArray(rows)) rows = [];
             if (!rows.length) {
-                t.showMessage('You have no subscriptions yet. When you sign up for a newsletter or service on any site that uses Stoic Dreams accounts, it is listed here.');
+                t.showMessage(none);
                 return;
             }
             t.showMessage('');
@@ -51,7 +53,22 @@
             t._message.hidden = !text;
             t._message.toggleAttribute('error', !!isError);
         },
+        buildService(row) {
+            const t = this;
+            const item = document.createElement('li');
+            const service = document.createElement('app-account-service');
+            // One that ended isn't a subscription any more.
+            service.addEventListener('ended', () => {
+                item.remove();
+                if (!t._list.children.length) t.showMessage(none);
+            });
+            item.appendChild(service);
+            // Set as a property once it is defined, or as one it reads when it is.
+            customElements.whenDefined('app-account-service').then(() => { service.row = row; });
+            return item;
+        },
         buildRow(row) {
+            if (row.type === 'service') return this.buildService(row);
             const name = `${row.name || 'Subscription'}`;
             const item = document.createElement('li');
             const info = document.createElement('div');
@@ -108,7 +125,7 @@
             return item;
         },
         shadowTemplate: `
-<p class="intro">Every newsletter and service you subscribe to with this account, on any site. Turn one off to stop it, and back on to start it again.</p>
+<p class="intro">Every paid plan and newsletter you have with this account, on any site.</p>
 <p class="message" hidden></p>
 <ul></ul>
 <style type="text/css">

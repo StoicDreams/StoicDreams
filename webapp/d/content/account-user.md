@@ -7,4 +7,8 @@
     <webui-content slot="content" src="/d/content/account/subscriptions.md"></webui-content>
     <webui-button align="left" slot="tabs">Security / Privacy</webui-button>
     <webui-content slot="content" src="/d/content/account/privacy.md"></webui-content>
+    <webui-button align="left" slot="tabs">My Data</webui-button>
+    <webui-content slot="content" src="/d/content/account/data.md"></webui-content>
+    <webui-button align="left" slot="tabs">Close Account</webui-button>
+    <webui-content slot="content" src="/d/content/account/close.md"></webui-content>
 </webui-tabs>

@@ -426,7 +426,10 @@ test('app-account-settings saves a new sign-out time with the API', async ({ pag
 });
 
 // Opens /account signed in, on the tab that shows the component.
-const tabFor = { 'app-account-subscriptions': 'Subscriptions', 'app-account-privacy': 'Security / Privacy' };
+const tabFor = {
+    'app-account-sessions': 'Session', 'app-account-subscriptions': 'Subscriptions', 'app-account-privacy': 'Security / Privacy',
+    'app-account-data': 'My Data', 'app-account-close': 'Close Account',
+};
 const addToPage = async (page, name) => {
     await openPage(page, '/account');
     await page.locator('webui-tabs webui-button[slot="tabs"]', { hasText: tabFor[name] }).click();
@@ -435,16 +438,269 @@ const addToPage = async (page, name) => {
 const json = value => ({ body: JSON.stringify(value) });
 
 test.describe('/account', () => {
-    test('signed in, it has the Session, Subscriptions, and Security / Privacy tabs', async ({ page }) => {
-        await api(page, { ...signedIn, 'user/subscriptions': json([]), 'user/authorizations': json([]) });
+    test('signed in, each tab shows its part of the account', async ({ page }) => {
+        await api(page, { ...signedIn, 'user/sessions': json([]), 'user/subscriptions': json([]), 'user/authorizations': json([]), 'user/closing': json({}) });
         await openPage(page, '/account');
         const tabs = page.locator('webui-tabs webui-button[slot="tabs"]');
-        await expect(tabs).toHaveText(['Session', 'Subscriptions', 'Security / Privacy']);
+        await expect(tabs).toHaveText(Object.values(tabFor));
         await expect(page.locator('app-account-settings')).toBeVisible();
-        await tabs.nth(1).click();
-        await expect(page.locator('app-account-subscriptions')).toBeVisible();
-        await tabs.nth(2).click();
-        await expect(page.locator('app-account-privacy')).toBeVisible();
+        for (const [index, name] of Object.keys(tabFor).entries()) {
+            await tabs.nth(index).click();
+            await expect(page.locator(name)).toBeVisible();
+        }
+    });
+});
+
+test.describe('app-account-sessions', () => {
+    const FIREFOX = 'Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0';
+    const EDGE = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0';
+    const sessions = [
+        { id: 'site-1', kind: 'site', name: 'www.stoicdreams.com', device: FIREFOX, signedInAt: '2026-12-20T12:00:00Z', lastUsedAt: '2026-12-22T12:00:00Z', isCurrent: true },
+        { id: 'site-2', kind: 'site', name: 'www.taskstory.com', device: EDGE, signedInAt: '2026-12-21T12:00:00Z', lastUsedAt: '2026-12-21T13:00:00Z', isCurrent: false },
+        { id: 'app-3', kind: 'app', name: 'Task Proxy', device: 'Work Laptop', isCurrent: false },
+    ];
+    const rows = page => page.locator('app-account-sessions li');
+    const everywhere = (page, name) => page.locator(`app-account-sessions webui-button[name="${name}"]`);
+
+    test('lists each website and app with its browser or computer, and marks this one', async ({ page }) => {
+        await api(page, { ...signedIn, 'user/sessions': json(sessions) });
+        await addToPage(page, 'app-account-sessions');
+        await expect(rows(page).locator('strong')).toHaveText(['www.stoicdreams.com', 'www.taskstory.com', 'Task Proxy']);
+        await expect(rows(page).nth(0).locator('.detail').first()).toHaveText('Firefox on Linux · This browser, now');
+        await expect(rows(page).nth(1).locator('.detail').first()).toHaveText('Edge on Windows');
+        await expect(rows(page).nth(1).locator('.detail').nth(1)).toContainText('Last used');
+        await expect(rows(page).nth(2).locator('.detail').first()).toHaveText('App on Work Laptop');
+        await expect(rows(page).nth(2).locator('webui-button')).toHaveAttribute('aria-label', 'Sign out of Task Proxy on Work Laptop');
+    });
+
+    test('signing out of one ends it and takes it off the list', async ({ page }) => {
+        let left = sessions;
+        const calls = await api(page, {
+            ...signedIn,
+            'user/sessions': () => json(left),
+            'user/session': body => { left = left.filter(s => s.id !== body.id); return {}; },
+        });
+        await addToPage(page, 'app-account-sessions');
+        await rows(page).nth(1).locator('webui-button').click();
+        await expect(rows(page).locator('strong')).toHaveText(['www.stoicdreams.com', 'Task Proxy']);
+        expect(callsTo(calls, 'user/session')).toEqual([{ path: 'user/session', method: 'DELETE', body: { id: 'site-2' } }]);
+    });
+
+    test('signing out everywhere else asks first, and keeps this one', async ({ page }) => {
+        let left = sessions;
+        const calls = await api(page, {
+            ...signedIn,
+            'user/sessions': (_body, method) => {
+                if (method === 'DELETE') left = [sessions[0]];
+                return json(left);
+            },
+        });
+        await addToPage(page, 'app-account-sessions');
+        await everywhere(page, 'others').click();
+        await expect(dialog(page)).toContainText('Sign out everywhere but here?');
+        expect(callsTo(calls, 'user/sessions').map(c => c.method)).toEqual(['GET']);
+        await dialogButton(page, 'Confirm').click();
+        await expect(rows(page)).toHaveCount(1);
+        expect(callsTo(calls, 'user/sessions').filter(c => c.method === 'DELETE').map(c => c.body)).toEqual([{ keepCurrent: true }]);
+        await expect(everywhere(page, 'others')).toBeHidden();
+        await expect(everywhere(page, 'everywhere')).toBeVisible();
+    });
+
+    test('signing out everywhere signs out here too', async ({ page }) => {
+        let isIn = true;
+        const calls = await api(page, {
+            'user/roles': () => ({ body: isIn ? '1' : '0' }),
+            'user/sessions': (_body, method) => {
+                if (method === 'DELETE') isIn = false;
+                return json(sessions);
+            },
+        });
+        await addToPage(page, 'app-account-sessions');
+        await everywhere(page, 'everywhere').click();
+        await dialogButton(page, 'Confirm').click();
+        await expect.poll(() => page.evaluate(() => webui.isSignedIn)).toBe(false);
+        expect(callsTo(calls, 'user/sessions').filter(c => c.method === 'DELETE').map(c => c.body)).toEqual([{ keepCurrent: false }]);
+    });
+
+    test('a session that could not be ended stays, with the reason', async ({ page }) => {
+        await api(page, { ...signedIn, 'user/sessions': json(sessions), 'user/session': { status: 500, body: 'Something broke.' } });
+        await addToPage(page, 'app-account-sessions');
+        await rows(page).nth(1).locator('webui-button').click();
+        await expect(page.locator('.webui-alerts-popup')).toContainText('Something broke.');
+        await expect(rows(page)).toHaveCount(3);
+        await expect(rows(page).nth(1).locator('webui-button')).not.toHaveAttribute('disabled');
+    });
+
+    test('says why when they cannot be loaded', async ({ page }) => {
+        await api(page, { ...signedIn, 'user/sessions': { status: 500, body: 'Something broke.' } });
+        await addToPage(page, 'app-account-sessions');
+        await expect(page.locator('app-account-sessions .message')).toHaveText('Something broke.');
+        await expect(everywhere(page, 'everywhere')).toBeHidden();
+    });
+});
+
+test.describe('app-account-service', () => {
+    const row = { id: 'service-taskstory', type: 'service', service: 'taskstory', name: 'Task Story', plan: 'Team', company: 'Stoic Dreams', domain: 'www.taskstory.com', status: 'active' };
+    const plans = [
+        { key: '', name: 'Single Developer', forSale: false },
+        { key: 'solo-pro', name: 'Single Developer Pro', forSale: true, monthlyCharge: 4, monthlyChargePerUser: 0, yearlyCharge: 40, yearlyChargePerUser: 0 },
+        { key: 'team', name: 'Team', forSale: true, monthlyCharge: 4, monthlyChargePerUser: 7, yearlyCharge: 40, yearlyChargePerUser: 70 },
+    ];
+    const active = { plan: 'team', interval: 'month', status: 'active', renewsAt: '2027-01-22T12:00:00Z', endsAt: null };
+    const service = page => page.locator('app-account-service');
+    const button = (page, text) => service(page).locator('webui-button', { hasText: text });
+    // The billing API of one plan, which `change` answers and may replace.
+    const open = async (page, subscription, answers = {}) => {
+        const state = { subscription };
+        const calls = await api(page, {
+            ...signedIn, 'user/subscriptions': json([row]), 'taskstory/plans': json(plans), 'taskstory/billing': () => json({ subscription: state.subscription }),
+            ...Object.fromEntries(Object.entries(answers).map(([path, answer]) => [`taskstory/billing/${path}`, body => typeof answer === 'function' ? answer(state, body) : answer])),
+        });
+        await addToPage(page, 'app-account-subscriptions');
+        return calls;
+    };
+    const done = json({ done: true });
+
+    test('shows the plan, how it is paid, and its next payment', async ({ page }) => {
+        await open(page, active);
+        await expect(service(page).locator('strong')).toHaveText('Task Story');
+        await expect(service(page).locator('.source')).toHaveText('Paid plan · Stoic Dreams · www.taskstory.com');
+        await expect(service(page).locator('.status')).toContainText('Team, paid monthly. Your next payment is on');
+        await expect(button(page, 'Change Card')).toHaveAttribute('href', 'https://www.taskstory.com/account/subscription');
+        await expect(page.locator('app-account-subscriptions webui-toggle-icon')).toHaveCount(0);
+    });
+
+    test('cancelling now shows the refund first, then takes the plan off the list', async ({ page }) => {
+        const calls = await open(page, active, {
+            'cancel/preview': json({ isTrial: false, endsAt: '2027-01-22T12:00:00Z', refund: '400', isFullRefund: true, currency: 'USD' }),
+            cancel: state => { state.subscription = null; return done; },
+        });
+        await button(page, 'Cancel Plan').click();
+        await expect(service(page)).toContainText('within 60 days of your first payment');
+        expect(callsTo(calls, 'taskstory/billing/cancel')).toEqual([]);
+        await button(page, 'End now and refund $4.00').click();
+        await expect(service(page)).toHaveCount(0);
+        await expect(page.locator('app-account-subscriptions .message')).toContainText('You have no subscriptions yet.');
+        expect(callsTo(calls, 'taskstory/billing/cancel').map(c => c.body)).toEqual([{ when: 'now' }]);
+    });
+
+    test('cancelling at the end keeps the plan until then, and it can be kept', async ({ page }) => {
+        const calls = await open(page, active, {
+            'cancel/preview': json({ isTrial: false, endsAt: '2027-01-22T12:00:00Z', refund: '0', isFullRefund: false, currency: 'USD' }),
+            cancel: state => { state.subscription = { ...active, renewsAt: null, endsAt: '2027-01-22T12:00:00Z' }; return done; },
+            keep: state => { state.subscription = active; return done; },
+        });
+        await button(page, 'Cancel Plan').click();
+        await button(page, 'End on').click();
+        await expect(service(page).locator('.status')).toContainText('you won\'t be charged again');
+        expect(callsTo(calls, 'taskstory/billing/cancel').map(c => c.body)).toEqual([{ when: 'end' }]);
+        await button(page, 'Keep My Plan').click();
+        await expect(service(page).locator('.status')).toContainText('Your next payment is on');
+    });
+
+    test('changing plans offers what is for sale, and says the cost before changing', async ({ page }) => {
+        const calls = await open(page, active, {
+            'change/preview': json({ currency: 'USD', dueNow: '3600', nextTotal: '4000', nextAt: '2027-12-22T12:00:00Z', seats: 1 }),
+            change: state => { state.subscription = { ...active, plan: 'solo-pro', interval: 'year' }; return done; },
+        });
+        await button(page, 'Change Plan').click();
+        await expect(service(page).locator('webui-flex webui-button')).toHaveText([
+            'Single Developer Pro: $4 a month', 'Single Developer Pro: $40 a year', 'Team: $70 a teammate a year, or $40 with none', 'Never mind',
+        ]);
+        await button(page, 'Single Developer Pro: $40 a year').click();
+        await expect(dialog(page)).toContainText('Switch to Single Developer Pro, paid yearly? You pay $36.00 now.');
+        expect(callsTo(calls, 'taskstory/billing/change')).toEqual([]);
+        await dialogButton(page, 'Confirm').click();
+        await expect(service(page).locator('.status')).toContainText('Single Developer Pro, paid yearly.');
+        expect(callsTo(calls, 'taskstory/billing/change').map(c => c.body)).toEqual([{ plan: 'solo-pro', interval: 'year' }]);
+    });
+
+    test('a refused change says why and leaves the plan', async ({ page }) => {
+        await open(page, active, { 'cancel/preview': { status: 409, body: 'Your plan is about to renew.' } });
+        await button(page, 'Cancel Plan').click();
+        await expect(service(page).locator('.error')).toHaveText('Your plan is about to renew.');
+        await expect(button(page, 'Cancel Plan')).toBeVisible();
+    });
+});
+
+test.describe('app-account-data', () => {
+    test('asks for the password, and says why when it is refused', async ({ page }) => {
+        const calls = await api(page, { ...signedIn, 'user/data': { status: 400, body: 'You entered the wrong password' } });
+        await addToPage(page, 'app-account-data');
+        await page.locator('app-account-data webui-button').click();
+        await dialogButton(page, 'Get My Data').click();
+        await expect(dialog(page).locator('webui-alert')).toContainText('Please enter your password');
+        expect(callsTo(calls, 'user/data')).toEqual([]);
+        await input(dialog(page), 'password').fill('wrong-test-password');
+        await dialogButton(page, 'Get My Data').click();
+        await expect(dialog(page).locator('webui-alert')).toContainText('You entered the wrong password');
+        expect(callsTo(calls, 'user/data')).toEqual([{ path: 'user/data', method: 'POST', body: { password: 'wrong-test-password' } }]);
+    });
+});
+
+test.describe('app-account-close', () => {
+    const closing = {
+        services: [{ service: 'taskstory', name: 'Task Story', plan: 'Team' }], newsletters: 2, sessions: 3,
+        companies: [{ name: '<b>Co</b>', domains: ['www.example.com'], apps: [], newsletters: ['Weekly'] }], teams: [{ name: 'Builders', others: 1 }],
+    };
+    const ends = page => page.locator('app-account-close .ends li');
+    const close = page => page.locator('app-account-close webui-button');
+
+    test('says what ends, with the refund, before anything is asked', async ({ page }) => {
+        await api(page, { ...signedIn, 'user/closing': json(closing), 'taskstory/billing/cancel/preview': json({ isTrial: false, refund: '400', currency: 'USD' }) });
+        await addToPage(page, 'app-account-close');
+        await expect(ends(page).first()).toHaveText('Your Task Story Team plan is cancelled now, and $4.00 is refunded.');
+        await expect(ends(page).nth(1)).toHaveText('You are unsubscribed from 2 newsletters.');
+        await expect(ends(page).nth(2)).toContainText('Your Task Story team Builders is deleted with everything in it, for its 1 other member too.');
+        await expect(ends(page).nth(3)).toHaveText('Your company <b>Co</b> is deleted, with its domains (www.example.com), its newsletters with their subscribers (Weekly).');
+        await expect(ends(page).locator('b')).toHaveCount(0);
+    });
+
+    test('still says a plan is cancelled when its refund cannot be worked out now', async ({ page }) => {
+        await api(page, { ...signedIn, 'user/closing': json(closing), 'taskstory/billing/cancel/preview': { status: 502, body: 'No' } });
+        await addToPage(page, 'app-account-close');
+        await expect(ends(page).first()).toContainText('is cancelled now, and refunded as our refund policy says');
+    });
+
+    test('closing needs the password, then signs out and goes home', async ({ page }) => {
+        let isOpen = true;
+        const calls = await api(page, {
+            'user/roles': () => ({ body: isOpen ? '1' : '0' }),
+            'user/closing': json({ services: [], newsletters: 0, companies: [], teams: [] }),
+            myaccount: body => {
+                if (body.password !== 'right-test-password') return { status: 400, body: 'You entered the wrong password' };
+                isOpen = false;
+                return { body: 'Account Successfully Deleted' };
+            },
+        });
+        await addToPage(page, 'app-account-close');
+        await close(page).click();
+        await expect(dialog(page)).toContainText('can\'t be undone');
+        await dialogButton(page, 'Close My Account').click();
+        await expect(dialog(page).locator('webui-alert')).toContainText('Please enter your password');
+        expect(callsTo(calls, 'myaccount')).toEqual([]);
+        await input(dialog(page), 'password').fill('wrong-test-password');
+        await dialogButton(page, 'Close My Account').click();
+        await expect(dialog(page).locator('webui-alert')).toContainText('You entered the wrong password');
+        await input(dialog(page), 'password').fill('right-test-password');
+        await dialogButton(page, 'Close My Account').click();
+        await page.waitForURL(url => url.pathname === '/');
+        expect(callsTo(calls, 'myaccount').map(c => [c.method, c.body.password])).toEqual([['DELETE', 'wrong-test-password'], ['DELETE', 'right-test-password']]);
+        await expect.poll(() => page.evaluate(() => webui.isSignedIn)).toBe(false);
+    });
+
+    test('keeping the account closes nothing, and there is no button when it cannot be read', async ({ page }) => {
+        let answer = json({});
+        const calls = await api(page, { ...signedIn, 'user/closing': () => answer });
+        await addToPage(page, 'app-account-close');
+        await close(page).click();
+        await dialogButton(page, 'Keep My Account').click();
+        await expect(dialog(page)).toHaveCount(0);
+        answer = { status: 500, body: 'Something broke.' };
+        await page.locator('app-account-close').evaluate(c => c.load());
+        await expect(page.locator('app-account-close .message')).toHaveText('Something broke.');
+        await expect(close(page)).toBeHidden();
+        expect(callsTo(calls, 'myaccount')).toEqual([]);
     });
 });
 
