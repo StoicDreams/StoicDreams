@@ -62,6 +62,20 @@ Stories keep the problem, the solutions that shipped, and the ones you dropped, 
 
 </webui-sideimage>
 
+## Guides for any team
+
+<webui-page-segment elevation="10">
+
+These are useful whichever tracker you use:
+
+- [Problem statement template](https://www.taskstory.com/guides/problem-statement-template): six questions to answer, with a worked example
+- [How to record rejected solutions](https://www.taskstory.com/guides/record-rejected-solutions): what to write down before it is forgotten
+- [Agile without sprints](https://www.taskstory.com/guides/agile-without-sprints): what sprints do for a team, and what can take their place
+
+Choosing a tracker? We compare Task Story with [Jira](https://www.taskstory.com/compare/jira), [Linear](https://www.taskstory.com/compare/linear), and [Trello](https://www.taskstory.com/compare/trello), including what Task Story doesn't do.
+
+</webui-page-segment>
+
 ## The method behind it
 
 <webui-page-segment elevation="10">
